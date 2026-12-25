@@ -30,6 +30,7 @@
 import {
   ChartDataset,
   ChartType,
+  defaults,
   Plugin,
 } from 'chart.js';
 import { getCSSVariable } from 'core-app/shared/helpers/dom-helpers';
@@ -48,6 +49,9 @@ declare module 'chart.js' {
     'primer-colors':PrimerColorsPluginOptions;
   }
 }
+
+// Text on a canvas does not inherit the font of the page
+defaults.font.family = getCSSVariable('--body-font-family') || defaults.font.family;
 
 const PRIMER_COLORS = [
   'teal',   // (fresh contrast)

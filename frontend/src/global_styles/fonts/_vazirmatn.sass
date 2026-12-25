@@ -1,0 +1,52 @@
+//-- copyright
+// OpenProject is an open source project management software.
+// Copyright (C) the OpenProject GmbH
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License version 3.
+//
+// OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+// Copyright (C) 2006-2013 Jean-Philippe Lang
+// Copyright (C) 2010-2013 the ChiliProject Team
+//
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation; either version 2
+// of the License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+// See COPYRIGHT and LICENSE files for more details.
+//++
+
+// The "FD" variant draws Latin digits as Persian ones. That way numbers appear in Persian everywhere,
+// while values, copied text and the API keep using ASCII digits.
+$vazirmatn-weights: (400: Regular, 500: Medium, 600: SemiBold, 700: Bold)
+
+@each $weight, $name in $vazirmatn-weights
+  @font-face
+    font-family: "Vazirmatn FD"
+    font-weight: $weight
+    font-style: normal
+    font-display: swap
+    src: url("../../../node_modules/vazirmatn/misc/UI-Farsi-Digits/fonts/webfonts/Vazirmatn-UI-FD-#{$name}.woff2") format("woff2")
+
+html:lang(fa)
+  --op-latin-digits-font-family: "Segoe UI", "Noto Sans", Roboto, Helvetica, Arial, sans-serif
+  --body-font-family: "Vazirmatn FD", var(--op-latin-digits-font-family)
+  --fontStack-system: var(--body-font-family)
+  --fontStack-sansSerif: var(--body-font-family)
+  --fontStack-sansSerifDisplay: var(--body-font-family)
+
+  // Characters of technical values matter
+  input[type="email"],
+  input[type="url"],
+  input[type="password"],
+  a[href^="mailto:"]
+    font-family: var(--op-latin-digits-font-family)
