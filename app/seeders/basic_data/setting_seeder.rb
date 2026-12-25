@@ -73,11 +73,26 @@ module BasicData
         # Add the current locale to the list of available languages
         settings["available_languages"] = (Setting.available_languages + [I18n.locale]).map(&:to_s).uniq.sort
 
+        settings.merge!(regional_settings.select { |name, _| Settings::Definition[name].writable? })
+
         settings.compact
       end
     end
 
     private
+
+    # Settings that follow from the language, where those of the definition do not fit
+    def regional_settings
+      return {} unless I18n.locale == :fa
+
+      {
+        "working_days" => [6, 7, 1, 2, 3],
+        "start_of_week" => 6,
+        "first_week_of_year" => 1,
+        "user_default_timezone" => "Asia/Tehran",
+        "costs_currency" => "ریال"
+      }
+    end
 
     # Set the default language to the current locale
     def force_default_language_setting

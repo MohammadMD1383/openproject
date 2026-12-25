@@ -89,4 +89,20 @@ RSpec.describe BasicData::SettingSeeder do
       expect(Setting.available_languages).to include("ja")
     end
   end
+
+  context "with the Persian locale" do
+    before do
+      # The specs set all days to be working days
+      Setting.where(name: "working_days").delete_all
+      I18n.with_locale(:fa) { setting_seeder.seed! }
+    end
+
+    it "applies the regional settings of Iran" do
+      expect(Setting.find_by(name: "working_days").value).to eq([6, 7, 1, 2, 3])
+      expect(Setting.start_of_week).to eq(6)
+      expect(Setting.first_week_of_year).to eq(1)
+      expect(Setting.user_default_timezone).to eq("Asia/Tehran")
+      expect(Setting.costs_currency).to eq("ریال")
+    end
+  end
 end

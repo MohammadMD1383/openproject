@@ -47,6 +47,7 @@ class BasicDataSeeder < CompositeSeeder
       ::BasicData::DefaultFormConfigurationSeeder,
       ::BasicData::PrioritySeeder,
       ::BasicData::SettingSeeder,
+      ::BasicData::IranianHolidaySeeder,
       ::BasicData::ProjectCustomFieldSectionSeeder,
       ::BasicData::UserCustomFieldSectionSeeder,
       ::BasicData::AiTextActionSeeder
