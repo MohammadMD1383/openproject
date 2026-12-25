@@ -1,0 +1,92 @@
+name: openproject-persian
+
+x-app: &app
+  image: "${IMAGE:-openproject-persian:latest}"
+  restart: unless-stopped
+  environment:
+    SECRET_KEY_BASE: "${SECRET_KEY_BASE:?Set SECRET_KEY_BASE in .env}"
+    DATABASE_URL: "postgres://openproject:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db/openproject?pool=20&encoding=unicode&reconnect=true"
+    OPENPROJECT_HOST__NAME: "${HOST_NAME:?Set HOST_NAME in .env}"
+    OPENPROJECT_HTTPS: "${HTTPS:-true}"
+    OPENPROJECT_RAILS__CACHE__STORE: memcache
+    OPENPROJECT_CACHE__MEMCACHE__SERVER: cache:11211
+    OPENPROJECT_SEED_LOCALE: fa
+    OPENPROJECT_SEED_ADMIN_USER_PASSWORD: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}"
+    OPENPROJECT_SEED_ADMIN_USER_MAIL: "${ADMIN_MAIL:-admin@example.net}"
+    # Editing documents together needs a separate hocuspocus server
+    OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: "${HOCUSPOCUS_URL:-}"
+    OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET: "${HOCUSPOCUS_SECRET:-}"
+    IMAP_ENABLED: "${IMAP_ENABLED:-false}"
+  env_file:
+    - path: extra.env
+      required: false
+  volumes:
+    - assets:/var/openproject/assets
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openproject
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: openproject
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openproject"]
+      interval: 5s
+      retries: 20
+
+  cache:
+    image: memcached:1.6
+    restart: unless-stopped
+
+  seeder:
+    <<: *app
+    command: ./docker/prod/seeder
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_started
+
+  web:
+    <<: *app
+    build:
+      context: ../..
+      dockerfile: docker/prod/Dockerfile
+      target: slim
+      args:
+        BIM_SUPPORT: "false"
+    command: ./docker/prod/web
+    ports:
+      - "${LISTEN:-127.0.0.1:8080}:8080"
+    depends_on:
+      seeder:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health_checks/default"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
+
+  worker:
+    <<: *app
+    command: ./docker/prod/worker
+    depends_on:
+      seeder:
+        condition: service_completed_successfully
+
+  cron:
+    <<: *app
+    command: ./docker/prod/cron
+    depends_on:
+      seeder:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  assets:

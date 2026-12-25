@@ -62,3 +62,6 @@ vendor/hocuspocus
 /public/assets
 /config/frontend_assets.manifest.json
 .oss-scanner
+
+# Holds the secrets of the installation
+/docker/persian
