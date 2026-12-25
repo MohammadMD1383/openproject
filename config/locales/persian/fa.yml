@@ -1,0 +1,1175 @@
+# Persian wording of this distribution.
+#
+# config/locales/crowdin/fa.yml and its counterparts in the modules are maintained on Crowdin and get
+# overwritten by updates from OpenProject. This file is loaded after them and takes precedence, so
+# corrections and additions belong here.
+fa:
+  accessibility:
+    macro:
+      resource_links:
+        attachment: پیوند پویای یک پیوست که با ماکرو درج شده است.
+        commit: پیوند پویای یک کامیت که با ماکرو درج شده است.
+        document: پیوند پویای یک سند که با ماکرو درج شده است.
+        export: پیوند پویای خروجی یک فایل منبع که با ماکرو درج شده است.
+        group: پیوند پویای یک گروه که با ماکرو درج شده است.
+        meeting: پیوند پویای یک جلسه که با ماکرو درج شده است.
+        message: پیوند پویای یک پیام که با ماکرو درج شده است.
+        project: پیوند پویای یک پروژه که با ماکرو درج شده است.
+        revision: پیوند پویای یک بازبینی که با ماکرو درج شده است.
+        source: پیوند پویای یک فایل منبع که با ماکرو درج شده است.
+        user: پیوند پویای یک کاربر که با ماکرو درج شده است.
+        version: پیوند پویای یک نسخه که با ماکرو درج شده است.
+        view: پیوند پویای یک نما که با ماکرو درج شده است.
+        work_package: پیوند پویای یک بسته کاری که با ماکرو درج شده است.
+  account:
+    delete_confirmation: مطمئن هستید که می‌خواهید حساب کاربری را حذف کنید؟
+  activerecord:
+    attributes:
+      attachment:
+        downloads: دانلود‌ها
+      bim/bcf/issue:
+        reference_links: لینک‌های مرجع
+      bim/ifc_models/ifc_model:
+        is_default: مدل پیش‌فرض
+      cost_type:
+        default: نوع ارزش به صورت پیش‌فرض
+      custom_field:
+        default_value: مقدار پیش‌فرض
+        semantic_key: مفهوم معنایی
+      enterprise_token:
+        encoded_token: توکن پشتیبانی سازمانی
+      journal:
+        notes: یادداشت‌ها
+      ldap_auth_source:
+        base_dn: DN پایه
+      ldap_departments/synchronized_tree:
+        base_dn: DN پایه
+        guid_attribute: ویژگی شناسهٔ یکتا
+        ou_name_attribute: ویژگی نام OU
+      ldap_groups/synchronized_filter:
+        base_dn: DN پایه جستجو
+      ldap_groups/synchronized_group:
+        sync_users: همگام‌سازی کاربران
+      meeting:
+        participants: شرکت کنندگان
+      openid_connect/provider:
+        tenant: مستأجر (Tenant)
+      ordered_persisted_query_entity:
+        persisted_query: پرس‌وجو ذخیره‌شده
+      project:
+        queries: پرس و جو‌ها
+        versions: نسخه‌ها
+        work_packages: بسته‌های کاری
+      query:
+        timeline_labels: برچسب‌های خط زمان
+        timeline_visible: نمایش نمودار گانت
+      saml/provider:
+        assertion_consumer_service_url: آدرس ACS (سرویس SAML)
+      semantic_index:
+        automatic_updates: فعال‌سازی نمایه‌سازی خودکار
+      time_entry:
+        work_package: بسته کاری
+      token/ical:
+        ical_token_query_assignment: تخصیص پرس‌وجو
+      user:
+        new_password: رمز عبور جدید
+      user_preference:
+        dismissed_enterprise_banners: بنرهای سازمانی پنهان‌شده
+      wiki_page:
+        redirect_existing_links: تغییر مسیر آدرس‌های فعلی
+      work_package:
+        backlogs_work_package_type: نوع بک‌لاگ
+        labor_costs: هزینه‌های نیروی کار
+        material_costs: هزینه‌های هرواحد
+        position: موقعیت
+        priority: اولویت
+        story_points: امتیاز داستان
+    errors:
+      models:
+        bim/bcf/viewpoint:
+          invalid_clipping_planes: صفحه‌های برش نامعتبر است.
+          snapshot_data_blank: داده‌های عکس فوری باید ارائه شوند.
+        cost_report:
+          pivot_axes_do_not_match_group_bys: ردیف‌ها و ستون‌ها باید در مجموع دقیقاً معیارهای گروه‌بندی پرس‌وجو را
+            پوشش دهند.
+        doorkeeper/application:
+          attributes:
+            redirect_uri:
+              fragment_present: "نمی‌تواند بخش # نشانی داشته باشد."
+        enterprise_trial:
+          already_used: قبلاً برای ایجاد دوره آزمایشی استفاده شده است.
+          failed_to_create: دوره آزمایشی ایجاد نشد (%{status})
+        query:
+          attributes:
+            column_names:
+              invalid: "ستون پرس‌وجو نامعتبر: %{value}"
+            timestamps:
+              forbidden: "مُهرهای زمانی دارای مقادیر ممنوع هستند: %{values}"
+              invalid: "مُهرهای زمانی دارای مقادیر نامعتبر هستند: %{values}"
+          can_only_be_modified_by_owner: پرس‌وجو فقط توسط مالک آن قابل تغییر است.
+          need_permission_to_modify_public_query: نمی‌توانید یک پرس‌وجو عمومی را تغییر دهید.
+        relation:
+          typed_dag:
+            circular_dependency: رابطه دایره روابط ایجاد می‌کند.
+        sprint:
+          attributes:
+            status:
+              not_active: فعال نیست بنابراین نمی‌تواند بسته شود
+        wiki_page:
+          error_conflict: هنگام ویرایش شما، صفحه ویکی توسط شخص دیگری به‌روزرسانی شده است.
+        work_package:
+          attributes:
+            blocks_ids:
+              can_only_contain_work_packages_of_current_sprint: فقط می‌تواند شناسهٔ بسته‌های کاری اسپرینت جاری را
+                در خود داشته باشد.
+              must_block_at_least_one_work_package: باید دست‌کم شناسهٔ یک بسته کاری را در خود داشته باشد.
+          backlog_bucket_xor_sprint: نمی‌توان به صورت همزمان به اسپرینت و بک لاگ اختصاص پیدا کند
+    models:
+      enterprise_token:
+        one: توکن سازمانی
+        other: توکن‌های سازمانی
+      enterprise_trial:
+        one: دوره آزمایشی سازمانی
+        other: دوره‌های آزمایشی سازمانی
+      webhooks/log:
+        one: گزارش وب‌هوک
+        other: گزارش‌های وب‌هوک
+      webhooks/webhook:
+        one: وب‌هوک
+        other: وب‌هوک‌ها
+  activities:
+    work_packages:
+      activity_tab:
+        internal_comment_description: افزودن دیدگاهی که فقط برای نقش‌های دارای مجوز «مشاهدهٔ دیدگاه‌های داخلی» قابل
+          مشاهده است.
+        regular_comment: دیدگاه عادی
+        regular_comment_description: افزودن دیدگاهی که برای همهٔ افرادی که این بسته کاری را می‌بینند قابل مشاهده
+          است.
+  admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          one: بررسی ۱ خطای اخیر ورود
+          other: بررسی %{count} خطای اخیر ورود
+        failures_title: خطاهای ورود
+        forgery_warning: پیام‌های خطا ممکن است متنی از درخواست ورود را در خود داشته باشند. به دستورالعمل‌ها یا پیوندهای
+          این پیام‌ها اعتماد نکنید، زیرا هر کاربری می‌تواند متنی را که ظاهراً از ارائه‌دهندهٔ هویت آمده است جعل
+          کند.
+        last_success: "آخرین ورود موفق: %{time}"
+        no_failures: هیچ خطای ورودی ثبت نشده است.
+        no_success: هیچ ورود موفقی ثبت نشده است.
+        retention: ورودی‌ها به مدت %{retention} نگهداری می‌شوند.
+        showing_newest: نمایش %{count} خطای جدیدتر از مجموع %{total} خطای ورود.
+        title: آخرین ورودها
+    custom_styles:
+      custom_colors: رنگ‌های سفارشی
+    enterprise:
+      add_token: بارگذاری توکن پشتیبانی نسخه سازمانی
+      create_dialog:
+        title: افزودن توکن سازمانی
+        token_caption: برای اطلاعات بیشتر درباره فعال‌سازی نسخه سازمانی، [مستندات](docs_url) را ببینید.
+        token_placeholder: توکن پشتیبانی نسخه سازمانی خود را اینجا جای‌گذاری کنید
+        type_token_text: متن توکن سازمانی شما
+      delete_dialog:
+        confirmation: مطمئنید می‌خواهید این توکن پشتیبانی نسخه سازمانی را حذف کنید؟
+        heading: این توکن سازمانی حذف شود؟
+        title: حذف توکن سازمانی
+      paste: توکن پشتیبانی نسخه سازمانی خود را جای‌گذاری کنید
+      required_for_feature: این افزونه فقط با یک توکن پشتیبانی فعال نسخه سازمانی در دسترس است.
+    inference_providers:
+      box:
+        empty_description: برای استفاده از قابلیت‌های LLM، یک ارائه‌دهندهٔ استنتاج اضافه کنید.
+        empty_title: هیچ ارائه‌دهنده‌ای تنظیم نشده است
+        new: ارائه‌دهنده
+        new_label: افزودن ارائه‌دهنده
+      edit:
+        description: نام نمایشی، قالب API یا کلید را تغییر دهید. برای استفاده از سروری دیگر، ارائه‌دهندهٔ جدیدی
+          ایجاد کنید.
+      form:
+        api_key_caption_stored: برای به‌روزرسانی کلید API ذخیره‌شده، این فیلد را خالی کنید تا حذف شود یا کلید جدیدی
+          وارد کنید تا جایگزین شود.
+        save_anyway: در هر صورت ذخیره شود
+        unverified_warning: "%{reason} هنوز چیزی از این ارائه‌دهنده استفاده نمی‌کند، بنابراین می‌توانید در هر صورت\
+          \ آن را ذخیره کنید. بررسی سلامت نشان می‌دهد که سرور چه پاسخی می‌دهد."
+        validate_and_save: اعتبارسنجی و ذخیره
+      new:
+        description: افزودن سرور LLM دیگری که قابلیت‌های هوش مصنوعی بتوانند از آن استفاده کنند.
+        title: ارائه‌دهندهٔ استنتاج جدید
+    jira:
+      banner:
+        title: آزمایشی - امتحانش کنید!
+      client:
+        ssrf_filtered: "اتصال مسدود شد: میزبان Jira به یک نشانی IP خصوصی اشاره می‌کند. اگر Jira روی شبکهٔ داخلی\
+          \ اجرا می‌شود، نشانی IP آن را با متغیر محیطی %{env_name} مجاز کنید."
+      connection_check:
+        errors:
+          ssrf_filtered: میزبان Jira به یک نشانی IP خصوصی اشاره می‌کند که OpenProject آن را مسدود می‌کند. اگر Jira
+            روی شبکهٔ داخلی اجرا می‌شود، نشانی IP آن را به متغیر محیطی %{env_name} اضافه کنید و OpenProject را دوباره
+            راه‌اندازی کنید.
+      description: از این ابزار برای واردکردن داده‌ها از نمونه Jira استفاده کنید. می‌توانید چند میزبان Jira پیکربندی
+        کنید و برای هر اجرای درون‌ریزی تعیین کنید چه چیزی وارد شود.
+      errors:
+        cannot_delete_with_imports: میزبان Jira دارای درون‌ریزی‌های موجود قابل حذف نیست
+        semantic_identifiers_must_be_enabled:
+          description: Jira از شناسه مسئله شامل کلید پروژه و شماره ترتیبی (PRJ-123) استفاده می‌کند. OpenProject
+            نیز از آن پشتیبانی می‌کند، اما باید [اینجا](link) فعال شود.
+      run:
+        blank:
+          description: برای شروع واردکردن اطلاعات از این نمونه Jira، یک اجرای درون‌ریزی ایجاد کنید
+          title: هنوز هیچ اجرای درون‌ریزی تنظیم نشده است
+        import_blocked_error: یک اجرای درون‌ریزی دیگر از Jira هم‌اکنون در حال انجام یا منتظر بازبینی است. پیش از
+          شروع درون‌ریزی جدید، آن را تکمیل یا برگردانید.
+        index:
+          button_import_run: اجرای درون‌ریزی
+          description: در هر اجرای درون‌ریزی می‌توانید مجموعه متفاوتی از داده‌ها را وارد کنید. لغو درون‌ریزی بلافاصله
+            در حالت بازبینی ممکن است، اما پس از نهایی‌سازی دیگر ممکن نیست.
+        project_identifier_taken_by_project: "در حال درون‌ریزی پروژه‌ای با شناسه‌ای هستید که پیش‌تر استفاده شده\
+          \ است: %{taken_identifier}. لطفاً پروژهٔ «%{project_name}» را حذف کنید و سپس روی «تلاش مجدد» کلیک کنید."
+        project_keys_taken:
+          one: "کلید این پروژهٔ Jira پیش‌تر به‌عنوان شناسهٔ پروژه در OpenProject استفاده شده است: %{projects}. کلید\
+            \ را در Jira تغییر دهید، پروژهٔ OpenProject دارای آن شناسه را حذف کنید یا پروژه را از انتخاب خارج کنید\
+            \ و سپس روی «تلاش مجدد» کلیک کنید."
+          other: "کلیدهای این پروژه‌های Jira پیش‌تر به‌عنوان شناسهٔ پروژه در OpenProject استفاده شده‌اند: %{projects}.\
+            \ کلیدها را در Jira تغییر دهید، پروژه‌های OpenProject دارای آن شناسه‌ها را حذف کنید یا پروژه‌ها را از\
+            \ انتخاب خارج کنید و سپس روی «تلاش مجدد» کلیک کنید."
+        remove_error: اجرای درون‌ریزی از Jira در حال اجرا قابل حذف نیست
+        status:
+          import_error: خطا هنگام درون‌ریزی
+        title: اجرای درون‌ریزی
+        wizard:
+          finalize_dialog:
+            description: پس از تأیید، این درون‌ریزی دیگر قابل بازگردانی نیست و همه داده‌های واردشده دائمی خواهند
+              شد.
+            title: این درون‌ریزی تأیید شود؟
+          groups:
+            configuration:
+              title: پیکربندی درون‌ریزی
+            run_and_review:
+              title: اجرای درون‌ریزی و بازبینی
+          import_dialog:
+            confirm_button: شروع درون‌ریزی
+            description: "درون‌ریزی‌ها پیکربندی OpenProject شما را تغییر می‌دهند. پس از درون‌ریزی فرصت خواهید داشت\
+              \ تغییرات را بازبینی کنید. در حالت بازبینی می‌توانید درون‌ریزی را بازگردانید یا تأیید کنید. پس از\
+              \ تأیید درون‌ریزی، بازگردانی دیگر ممکن نیست. بنابراین پیش از ادامه مطمئن شوید [از نمونه OpenProject\
+              \ خود نسخه پشتیبان دارید](link).\n"
+          job_stopped: (در %{current} از %{total} متوقف شد)
+          revert_dialog:
+            title: این درون‌ریزی برای همیشه بازگردانده شود؟
+          sections:
+            confirm_import:
+              button_start: شروع درون‌ریزی
+              caption: تنظیمات درون‌ریزی را بازبینی و درون‌ریزی را شروع کنید
+              description: در آستانه شروع اجرای درون‌ریزی با تنظیمات زیر هستید.
+              label_import_data: در حال درون‌ریزی
+              label_progress: درون‌ریزی در حال انجام است...
+            fetch_data:
+              description: بررسی کنید چه داده‌هایی برای درون‌ریزی در نمونه میزبان Jira موجود است.
+            import_result:
+              button_done: تأیید درون‌ریزی
+              button_revert: بازگردانی درون‌ریزی
+              caption: بازبینی اجرای درون‌ریزی یا بازگردانی آن
+              label_finalize_import: تأیید درون‌ریزی
+              label_finalizing_done: درون‌ریزی تأیید شد.
+              label_revert: بازگردانی درون‌ریزی
+              label_reverted: درون‌ریزی بازگردانده شد.
+              title: نتایج اجرای درون‌ریزی
+            import_scope:
+              button_select_projects: انتخاب پروژه‌ها برای درون‌ریزی
+              description: از داده‌های موجود دریافت‌شده از نمونه میزبان Jira، موارد موردنظر برای درون‌ریزی را انتخاب
+                کنید.
+              elements:
+                issues: مسائل
+                relations: روابط بین مسائل
+                schemes: طرح‌واره‌ها
+              label_info: توجه داشته باشید این ابزار درون‌ریزی در مرحله آزمایشی است و نمی‌تواند همه انواع داده را
+                وارد کند. در اینجا خلاصه‌ای از داده‌های قابل درون‌ریزی در نمونه میزبان Jira و مواردی که ابزار در
+                حال حاضر قادر به واردکردن آن‌هاست آمده است.
+              label_selected_data: داده‌های انتخاب‌شده برای درون‌ریزی
+              title: دامنه درون‌ریزی
+          select_projects:
+            info: فقط پروژه‌هایی که مالک توکن Jira عضو آن‌هاست قابل انتخاب به‌عنوان دامنه درون‌ریزی هستند.
+            title: انتخاب پروژه‌ها برای درون‌ریزی
+          stage_failed_count:
+            one: "%{count} ناموفق"
+            other: "%{count} ناموفق"
+          stages:
+            "10":
+              rest_line_text:
+                one: ایجاد سایر روابط برای %{count} پروژهٔ دیگر
+                other: ایجاد سایر روابط برای %{count} پروژهٔ دیگر
+            "11":
+              rest_line_text:
+                one: ایجاد زمان‌های ثبت‌شده برای %{count} پروژهٔ دیگر
+                other: ایجاد زمان‌های ثبت‌شده برای %{count} پروژهٔ دیگر
+            "12":
+              rest_line_text:
+                one: دانلود پیوست‌ها برای %{count} پروژهٔ دیگر
+                other: دانلود پیوست‌ها برای %{count} پروژهٔ دیگر
+            "2":
+              rest_line_text:
+                one: دریافت مؤلفه‌ها، مسائل، بردها و نسخه‌ها برای %{count} پروژهٔ دیگر
+                other: دریافت مؤلفه‌ها، مسائل، بردها و نسخه‌ها برای %{count} پروژهٔ دیگر
+            "6":
+              rest_line_text:
+                one: ایجاد %{count} پروژهٔ دیگر
+                other: ایجاد %{count} پروژهٔ دیگر
+            "7":
+              rest_line_text:
+                one: ایجاد دسته‌بندی‌ها، نسخه‌ها، اسپرینت‌ها و گونه‌های نوع برای %{count} پروژهٔ دیگر
+                other: ایجاد دسته‌بندی‌ها، نسخه‌ها، اسپرینت‌ها و گونه‌های نوع برای %{count} پروژهٔ دیگر
+            "8":
+              rest_line_text:
+                one: ایجاد بسته‌های کاری برای %{count} پروژهٔ دیگر
+                other: ایجاد بسته‌های کاری برای %{count} پروژهٔ دیگر
+            "9":
+              rest_line_text:
+                one: ایجاد روابط والد و فرزندی برای %{count} پروژهٔ دیگر
+                other: ایجاد روابط والد و فرزندی برای %{count} پروژهٔ دیگر
+    journal_aggregation:
+      caption_with_maximum: "اقدامات کاربر روی یک بسته کاری (تغییر توضیحات، وضعیت، مقادیر یا نوشتن دیدگاه) اگر در\
+        \ این بازه انجام شوند در یک گروه قرار می‌گیرند. این بازه همچنین تأخیر اعلان‌ها و [وب‌هوک](webhook_link)\
+        \ را کنترل می‌کند. حداکثر مقدار %{max} دقیقه است.\n"
+    llm_connections:
+      disable_dialog:
+        description: همهٔ قابلیت‌های هوش مصنوعی مبتنی بر LLM از کار می‌افتند. ارائه‌دهندگان استنتاج، مدل‌های آن‌ها
+          و نمایه‌های معنایی حفظ می‌شوند و با فعال‌سازی دوبارهٔ LLMها بازمی‌گردند.
+        heading: LLMها برای این نمونه غیرفعال شوند؟
+        title: غیرفعال‌سازی LLMها
+      disabled:
+        description: برای روشن کردن همهٔ قابلیت‌های هوش مصنوعی مبتنی بر LLM، LLMها را برای این نمونه فعال کنید.
+          تنظیمات اتصال قبلی بازیابی می‌شوند.
+        title: LLMها برای این نمونه غیرفعال هستند
+      switch:
+        disable: غیرفعال‌سازی LLMها
+        enable: فعال‌سازی LLMها
+    llm_models:
+      form:
+        model_type_caption: مدل‌های گفت‌وگو به درخواست‌ها پاسخ می‌دهند. مدل‌های تعبیه‌سازی، متن را برای جستجو به
+          بردار تبدیل می‌کنند. [بیشتر بخوانید](docs_url).
+      no_provider: هر مدل به یک ارائه‌دهندهٔ استنتاج تعلق دارد. برای دیدن مدل‌ها یک ارائه‌دهنده اضافه کنید.
+    mcp_configurations:
+      index:
+        description: Model Context Protocol به Agentهای هوش مصنوعی اجازه می‌دهد ابزارها و منابع ارائه‌شده توسط این
+          نمونه OpenProject را در اختیار کاربرانشان قرار دهند. این قابلیت هنوز در مرحله آزمایشی است.
+    plugins:
+      no_results_content_text: برای اطلاعات بیشتر صفحه یکپارچه‌سازی‌ها و افزونه‌های ما را ببینید.
+      no_results_title_text: در حال حاضر هیچ افزونه‌ای نصب نشده است.
+    semantic_searches:
+      show:
+        llm_disabled_button: رفتن به تنظیمات LLM
+        llm_disabled_warning: "[تنظیمات LLM](llm_settings_url) غیرفعال است. برای اطمینان از کارکرد جستجوی معنایی،\
+          \ LLMها را برای این نمونه فعال کنید."
+    settings:
+      versions_and_categories:
+        categories:
+          action_required:
+            button: فعال‌سازی چند مقدار
+            heading: اقدام لازم است
+            manual_conversion_hint: می‌توانید پیش از انجام این مهاجرت خودکار، تبدیل را به‌صورت دستی اجرا کنید تا
+              چند مقدار فعال شود.
+            not_writable_hint: این تنظیمات با متغیرهای محیطی پیکربندی شده‌اند. اگر می‌خواهید پیش از مهاجرت خودکار،
+              تبدیل را به‌صورت دستی اجرا کنید تا چند مقدار فعال شود، فایل configuration.yml خود را به‌روزرسانی کنید.
+          dialog:
+            checkbox_label: متوجه هستم که این اقدام بازگشت‌پذیر نیست
+            confirm_button: فعال‌سازی
+            description_html: این کار فیلد تک‌مقداری «دسته‌بندی» را به فیلدی چندمقداری تبدیل می‌کند. هیچ داده‌ای
+              از دست نمی‌رود، اما ممکن است بر یکپارچه‌سازی‌های سفارشی اثر بگذارد. لطفاً پیش از ادامه <a href="%{link}"
+              target="_blank" rel="noopener">مستندات</a> را ببینید.
+            heading: چند دسته‌بندی فعال شود؟
+            irreversible_notice: پس از فعال‌سازی، بازگشت به حالت تک‌مقداری ممکن نیست.
+            title: فعال‌سازی چند دسته‌بندی
+          planned_changes:
+            single_value: این فیلد در حال حاضر تک‌مقداری است و به فیلدی چندمقداری تبدیل خواهد شد.
+          recent_changes:
+            documentation_html: برای آگاهی بیشتر از این تغییر و شیوهٔ به‌روزرسانی کلاینت‌های API، لطفاً <a href="%{link}"
+              target="_blank" rel="noopener">مستندات ما</a> را ببینید.
+            heading: تغییرات اخیر
+            multiple_values: فیلد «دسته‌بندی‌ها» اکنون چند مقدار می‌پذیرد.
+            renamed: نام فیلد «دسته‌بندی» اکنون به «دسته‌بندی‌ها» تغییر کرده است.
+        combined:
+          action_required:
+            button: فعال‌سازی چند مقدار
+            heading: اقدام لازم است
+            manual_conversion_hint: می‌توانید پیش از انجام این مهاجرت خودکار، تبدیل را به‌صورت دستی اجرا کنید تا
+              چند مقدار فعال شود.
+          dialog:
+            checkbox_label: متوجه هستم که این اقدام بازگشت‌پذیر نیست
+            confirm_button: فعال‌سازی
+            description_html: این کار فیلدهای تک‌مقداری «نسخه» و «دسته‌بندی» را به فیلدهای چندمقداری تبدیل می‌کند.
+              هیچ داده‌ای از دست نمی‌رود، اما ممکن است بر یکپارچه‌سازی‌های سفارشی اثر بگذارد. لطفاً پیش از ادامه
+              <a href="%{link}" target="_blank" rel="noopener">مستندات</a> را ببینید.
+            heading: چند مقدار فعال شود؟
+            irreversible_notice: پس از فعال‌سازی، بازگشت به حالت تک‌مقداری ممکن نیست.
+            title: فعال‌سازی چند مقدار
+          planned_changes:
+            heading: تغییرات برنامه‌ریزی‌شده در نسخه‌ای آینده
+            single_value: هر دو فیلد در حال حاضر تک‌مقداری هستند و در نسخه‌ای آینده به فیلدهای چندمقداری تبدیل خواهند
+              شد.
+        recent_changes:
+          categories: نام فیلد «دسته‌بندی» اکنون به «دسته‌بندی‌ها» تغییر کرده است و چند مقدار می‌پذیرد.
+          documentation_html: برای آگاهی بیشتر از این تغییر و شیوهٔ به‌روزرسانی کلاینت‌های API، لطفاً <a href="%{link}"
+            target="_blank" rel="noopener">مستندات ما</a> را بخوانید.
+          heading: تغییرات اخیر
+          target_versions: نام فیلد «نسخه» اکنون به «نسخه‌های هدف» تغییر کرده است و چند مقدار می‌پذیرد.
+      work_packages_identifier:
+        autofix_preview:
+          error_in_use: از قبل به‌عنوان شناسه فعال پروژه‌ای دیگر استفاده می‌شود
+          error_used_in_past: در تاریخچه شناسه پروژه‌ای دیگر رزرو شده است
+  api_v3:
+    errors:
+      bad_request:
+        emoji_reactions_activity_type_not_supported: این نوع فعالیت از واکنش ایموجی پشتیبانی نمی‌کند.
+      code_429: درخواست‌ها بسیار زیاد است. لطفاً بعداً دوباره امتحان کنید.
+      code_500_missing_enterprise_token: به‌دلیل توکن سازمانی نامعتبر یا موجودنبودن آن، درخواست قابل پردازش نیست.
+      invalid_json: این درخواست را نمی‌توان به عنوان JSON تجزیه کرد.
+      missing_or_malformed_parameter: پارامتر پرس‌وجو با نام '%{parameter}' وجود ندارد یا نادرست است.
+      multipart_body_error: متن درخواست شامل بخشهای مورد انتظار نمی‌باشد.
+  attributes:
+    costs: هزینه‌ها
+    github_html_url: نشانی Pull Request
+    issue: بسته کاری
+    work_package: بسته کاری
+  background_jobs:
+    status:
+      cancelled_due_to: "کار پس‌زمینه به‌دلیل خطا لغو شد: %{message}"
+      error_requeue: "کار پس‌زمینه با خطا مواجه شد اما در حال تلاش مجدد است. خطا: %{message}"
+  backlogs:
+    label_burndown_chart: نمودار باقی‌مانده کار
+    label_is_done_status: وضعیت %{status_name} به معنی انجام‌شده است
+    points_label:
+      other: امیتاز‌ها
+    positions_could_not_be_rebuilt: بازسازی موقعیت‌ها ممکن نشد.
+    positions_rebuilt_successfully: موقعیت‌ها با موفقیت بازسازی شدند.
+    rebuild: بازسازی
+    rebuild_positions: بازسازی موقعیت‌ها
+    statuses_considered_closed_caption: "وضعیت‌هایی را انتخاب کنید که در گردش‌کار شما نشان‌دهنده حالت بسته یا پایان‌یافته\
+      \ هستند. این وضعیت‌ها در گزارش‌ها (برای مثال باقی‌مانده کار) و برنامه‌ریزی اسپرینت به‌عنوان حالت «بسته» در\
+      \ نظر گرفته می‌شوند. برای نمونه، وضعیت‌هایی مانند انجام‌شده، حل‌شده یا «اصلاح نمی‌شود» همگی می‌توانند نشان‌دهنده\
+      \ یک مورد کاری بسته در فرایند شما باشند.\n"
+    story_points:
+      other: "%{count} امتیاز‌های داستان"
+    unassigned: تخصیص‌نیافته
+    user_preference:
+      button_update_backlogs: به‌روزرسانی ماژول بک‌لاگ‌ها
+      header_backlogs: ماژول بک‌لاگ‌ها
+    work_package_is_closed: بسته کاری انجام‌شده است، وقتی
+  backup:
+    error:
+      limit_reached: شما فقط قادر به انجام %{limit} پشتیبان‌گیری در روز می‌باشید.
+    label_backup_token: پشتیبان‌گیری توکن
+    label_create_token: ایجاد پشتیبان‌گیری توکن
+    label_delete_token: حذف پشتیبان‌گیری توکن
+  bcf:
+    bcf_xml:
+      import:
+        description: یک فایل BCF-XML نسخه 2.1 برای وارد کردن به این پروژه ارائه دهید. می‌توانید پیش از وارد کردن،
+          محتویات آن را بررسی کنید.
+        import_priorities_as: همه این الویت‌ها را روی
+        import_statuses_as: همه این وضعیت‌ها را روی
+        invalid_emails_found: آدرس‌های ایمیل نامعتبر یافت شد
+        unknown_emails_found: آدرس‌های ایمیل ناشناخته یافت شد
+    issues: مسائل
+  boards:
+    board_type_attributes:
+      status: کانبان
+    board_type_descriptions:
+      status: "تابلوی ساده سبک کانبان با ستون‌هایی برای وضعیت‌هایی مانند «برای انجام»، «در حال انجام» و «انجام‌شده».\n"
+  button_add: افزودن
+  button_cancel_edit_costs: لغو ویرایش هزینه‌ها
+  button_delete_item: حذف %{item}
+  button_download_item: دانلود %{item}
+  button_edit_associated_wikipage: "ویرایش صفحه ویکی مرتبط: %{page_title}"
+  button_edit_item: ویرایش %{item}
+  button_move_and_follow: انتقال و دنبال کردن
+  button_otp_by_sms: پیامک
+  button_unwatch: لغو دنبال کردن
+  button_update: به‌روزرسانی
+  button_watch: دنبال کردن
+  caption_labor_costs: هزینه‌های واقعی نیروی کار
+  copy_project:
+    project_custom_fields: فیلدهای سفارشی پروژه
+  create_wiki_page: ایجاد صفحه ویکی جدید
+  create_wiki_page_button: صفحه ویکی
+  custom_fields:
+    is_optional: این فیلد اختیاری است
+    is_required: این فیلد الزامی است
+  danger_dialog:
+    confirmation_live_message_unchecked: دکمه ادامه اکنون غیرفعال است. برای ادامه باید کادر انتخاب را فعال کنید.
+  date:
+    abbr_day_names:
+    - ی
+    - د
+    - س
+    - چ
+    - پ
+    - ج
+    - ش
+    abbr_month_names:
+    - null
+    - ژان
+    - فور
+    - مار
+    - آوریل
+    - مه
+    - ژوئن
+    - ژوئیه
+    - اوت
+    - سپت
+    - اکت
+    - نوا
+    - دسا
+  description_costs_settings: تعریف قالب مطلوب برای هزینه‌ها در همه پروژه‌ها.
+  direction: rtl
+  documents:
+    subheader:
+      filter:
+        placeholder: برای جستجوی نام اسناد اینجا تایپ کنید
+  ee:
+    features:
+      scim_api: API سرور SCIM
+      work_package_query_relation_columns: ستون‌های رابطه پرس‌وجو بسته کاری
+    trial:
+      already_retrieved: "توکن سازمانی آزمایشی شما قبلاً دریافت شده است. لطفاً ایمیل‌های خود را برای توکن پیوست‌شده\
+        \ بررسی کنید. اگر به توکن جدید نیاز دارید با تیم پشتیبانی ما تماس بگیرید.\n"
+      successfully_saved: توکن سازمانی آزمایشی شما با موفقیت دریافت شد.
+    upsell:
+      already_have_token: "از قبل توکن دارید؟ با دکمه زیر آن را اضافه کنید تا به طرح سازمانی خریداری‌شده ارتقا دهید.\n"
+      benefits:
+        premium_features: افزونه‌های سازمانی
+      board_view:
+        description: می‌خواهید گردش‌کارهای خود را با بردها خودکار کنید؟ بردهای پیشرفته یک افزونه سازمانی هستند.
+          لطفاً به طرح پولی ارتقا دهید.
+      homescreen_description: "طرح‌های سازمانی نسخه جامعه کاربری در OpenProject را با [افزونه‌های سازمانی](enterprise_url)\
+        \ و پشتیبانی حرفه‌ای تکمیل می‌کنند و برای سازمان‌هایی که OpenProject را در محیط‌های حیاتی اجرا می‌کنند مناسب‌اند.\n"
+      plan_name: طرح سازمانی %{plan}
+      plan_title: افزونه سازمانی %{plan}
+      plans_title: طرح‌های سازمانی
+      project_creation_wizard:
+        description: راهنمای گام‌به‌گام گام‌به‌گامی ایجاد کنید تا مدیران پروژه بتوانند درخواست آغاز پروژه را تکمیل
+          کنند.
+      title: افزونه سازمانی
+      trial_text: این قابلیت در دوره آزمایشی سازمانی فعال شما گنجانده شده است.
+  enterprise_plans:
+    legacy_enterprise: طرح سازمانی
+  enterprise_trials:
+    dialog_component:
+      title: دوره آزمایشی سازمانی
+  error_cookie_missing: کوکی مربوط به OpenProject وجود ندارد. لطفاً مطمئن شوید کوکی‌ها فعال هستند، زیرا این برنامه
+    بدون آن‌ها درست کار نمی‌کند.
+  error_enterprise_plan_needed: برای انجام این اقدام به طرح سازمانی %{plan} نیاز دارید.
+  error_external_authentication_failed: ورود از طریق ارائه‌دهندهٔ احراز هویت خارجی ناموفق بود. لطفاً با مدیر سامانه
+    تماس بگیرید.
+  error_scm_not_found: ورودی یا بازبینی در مخزن یافت نشد.
+  error_token_authenticity: تأیید توکن Cross-Site Request Forgery ناموفق بود. آیا داده‌ها را در چند مرورگر یا زبانه
+    ارسال کرده‌اید؟ لطفاً همه زبانه‌ها را ببندید و دوباره تلاش کنید.
+  error_unable_delete_wiki: صفحه ویکی حذف نشد.
+  error_unable_update_wiki: صفحه ویکی به‌روزرسانی نشد.
+  events:
+    wiki_page: صفحه ویکی ویرایش شد
+  export:
+    macro:
+      error: خطای ماکرو، %{message}
+  general_first_day_of_week: "6"
+  general_text_false: نادرست
+  general_text_true: درست
+  help_override_rate: در صورت ورود یک مقدار در قسمت، نرخ (ضریب پرداختی) پیش‌فرض نادیده گرفته می‌شود.
+  help_texts:
+    views:
+      public: این نما را منتشر کنید تا کاربران دیگر به آن دسترسی داشته باشند. کاربران دارای مجوز «مدیریت نماهای
+        عمومی» می‌توانند پرس‌وجو عمومی را تغییر یا حذف کنند. این کار بر قابلیت مشاهده نتایج بسته کاری در آن نما
+        اثر نمی‌گذارد و بسته به مجوزها، کاربران ممکن است نتایج متفاوتی ببینند.
+  homescreen:
+    blocks:
+      upsell:
+        title: ارتقا به نسخه سازمانی
+    links:
+      upgrade_enterprise_edition: ارتقا به نسخه سازمانی
+  ifc_models:
+    conversion:
+      missing_commands: دستور‌ها مبدل IFC زیر در این سیستم وجود ندارند%{names}
+    label_default_ifc_models: مدل‌های پیش‌فرض IFC
+    label_edit_defaults: ویرایش پیش‌فرض‌ها
+    label_ifc_models: مدل‌های IFC
+    label_show_defaults: نمایش پیشفرض‌ها
+    no_defaults_warning:
+      title: هیچ مدل IFC به عنوان پیش‌فرض برای این پروژه تنظیم نشده است.
+    processing_notice:
+      processing_default: 'مدلهای پیش‌فرض IFC زیر هنوز در حال پردازش هستند و بنابراین در دسترس نیستند:'
+  incoming_mails:
+    ignore_filenames: "فهرستی از نام‌هایی را مشخص کنید که هنگام پردازش پیوست‌های ایمیل‌های ورودی نادیده گرفته شوند\
+      \ (برای مثال امضاها یا نماد‌ها). در هر خط یک نام فایل وارد کنید.\n"
+  itsm:
+    reply_audience:
+      confirmation_button_text: پاسخ به گیرندگان
+      confirmation_description: دیدگاه شما برای همهٔ افرادی که به این بسته کاری دسترسی دارند قابل مشاهده خواهد بود
+        و به درخواست‌کننده و گیرندگان ایمیل می‌شود. آیا مطمئن هستید؟
+      confirmation_title: این دیدگاه به گیرندگان ایمیل شود؟
+      description: افزودن دیدگاهی عادی که برای درخواست‌کننده و گیرندگان این بسته کاری ایمیل هم می‌شود.
+      label: پاسخ به گیرندگان
+  journals:
+    cause_descriptions:
+      category_deleted:
+        one: "%{category_names} حذف شد"
+        other: "%{category_names} حذف شدند"
+      system_update:
+        file_links_journal: "از این پس فعالیت مربوط به پیوند فایل‌ها (فایل‌های ذخیره‌شده در فضای ذخیره‌سازی خارجی)\
+          \ در تب فعالیت نمایش داده می‌شود. موارد زیر فعالیت مرتبط با پیوندهایی را نشان می‌دهند که از قبل وجود داشته‌اند:\n"
+    caused_changes:
+      category_deleted:
+        one: 'دسته‌بندی حذف شد:'
+        other: 'دسته‌بندی‌ها حذف شدند:'
+  js:
+    admin:
+      type_form:
+        edit_query: ویرایش پرس‌وجو
+    boards:
+      board_type:
+        action_text: تابلویی با فهرست‌های فیلترشده بر اساس ویژگی %{attribute}. انتقال بسته‌های کاری به فهرست‌های
+          دیگر، این ویژگی آن‌ها را به‌روزرسانی می‌کند.
+        action_text_status: "تابلوی ساده سبک کانبان با ستون‌هایی برای وضعیت‌هایی مانند «برای انجام»، «در حال انجام»\
+          \ و «انجام‌شده».\n"
+      error_attribute_not_writable: نمی‌توان بسته کاری را جابجا کرد،%{attribute} قابل نوشتن نیست.
+      text_hidden_list_warning: به دلیل نداشتن مجوز همه لیست‌ها نمایش داده نمی‌شوند برای اطلاعات بیشتر با مدیر خود
+        تماس بگیرید.
+    button_update: به‌روزرسانی
+    editor:
+      macro:
+        attribute_reference:
+          aria_label_project_attribute: یک ویژگی پویای پروژه که با ماکرو درج شده است.
+          aria_label_work_package_attribute: یک ویژگی پویای بسته کاری که با ماکرو درج شده است.
+          aria_label_work_package_link: پیوند پویای یک بسته کاری که با ماکرو درج شده است.
+          nested_macro: این ماکرو به‌صورت بازگشتی به %{model} %{id} ارجاع می‌دهد.
+        child_pages:
+          page: صفحه ویکی
+        error: "ماکرو باز نشد: %{message}"
+        wiki_page_include:
+          button: شامل محتوای یک صفحه ویکی دیگر
+          hint: "با مشخص‌کردن عنوان یا slug، محتوای صفحه ویکی دیگری را درج کنید.\nبرای درج صفحه ویکی پروژه دیگر،\
+            \ مانند نمونه زیر آن‌ها را با دونقطه جدا کنید.\n"
+          page: صفحه ویکی
+          text: "[جای‌نگهدار] صفحه ویکی درج‌شده از"
+        work_package_button:
+          button_style_hint: "اختیاری: انتخاب کنید تا ماکرو به‌جای پیوند به‌شکل دکمه نمایش داده شود."
+    github_integration:
+      tab_header:
+        copy_menu:
+          label: تکه کد‌های گیت
+        git_actions:
+          title: تکه کد‌های سریع برای گیت
+    ifc_models:
+      keyboard_input_disabled: "نمایشگر کنترل‌های صفحه کلید ندارد.\nبرای دادن کنترل صفحه کلید به نمایشگر روی نمایشگر\
+        \ کلیک کنید."
+      models:
+        ifc_models: مدل‌های IFC
+      use_this_link_to_manage: از این لینک برای آپلود و مدیریت مدل‌های IFC خود استفاده کنید
+      views:
+        split_cards: نمایشگر و کارت‌ها
+    label_work_package: بسته کاری
+    onboarding:
+      steps:
+        boards:
+          lists_kanban: اینجا می‌توانید چند فهرست (ستون) در تابلوی خود ایجاد کنید. برای مثال این قابلیت امکان ساخت
+            یک <b>تابلوی کانبان</b> را می‌دهد.
+        wiki: در <b>ویکی</b> می‌توانید همراه تیم دانش را مستند و به اشتراک بگذارید.
+    spot:
+      drop_modal:
+        focus_grab: این یک نقطه تمرکز برای پنجره‌های Modal است. برای بازگشت به عنصر فعال‌کننده Modal، Shift+زبانه
+          را فشار دهید.
+    toolbar:
+      unselected_title: بسته کاری
+    upsell:
+      ee_only: افزونه نسخه سازمانی
+    wiki_formatting:
+      wiki_link: پیوند به صفحه ویکی
+    work_packages:
+      query:
+        public_text: "این نما را منتشر کنید تا کاربران دیگر به آن دسترسی داشته باشند. کاربران دارای مجوز «مدیریت\
+          \ نماهای عمومی» می‌توانند پرس‌وجو عمومی را تغییر یا حذف کنند. این کار بر قابلیت مشاهده نتایج بسته کاری\
+          \ در آن نما اثر نمی‌گذارد و بسته به مجوزها، کاربران ممکن است نتایج متفاوتی ببینند.\n"
+    zen_mode:
+      button_activate: فعال‌کردن حالت تمرکز
+      button_deactivate: غیرفعال‌کردن حالت تمرکز
+  label_activate_user: فعال‌سازی کاربر
+  label_add_project: افزودن پروژه
+  label_burndown_chart: نمودار باقی‌مانده کار
+  label_change_status_of_user: "تغییر وضعیت #{username}"
+  label_commits_per_author: کامیت‌ها به تفکیک نویسنده
+  label_commits_per_month: کامیت‌ها به تفکیک ماه
+  label_committed_link: بازبینی %{revision_identifier} کامیت شد
+  label_enterprise: سازمانی
+  label_enterprise_edition: نسخه سازمانی
+  label_enterprise_support: پشتیبانی سازمانی
+  label_enumeration_new: مقدار شمارشی جدید
+  label_github_webhook_secret: رمز وب‌هوک
+  label_plugins: افزونه‌ها
+  label_really_delete_question: آیا مطمئن هستید که می‌خواهید این گزارش را حذف کنید؟
+  label_revision_plural: بازبینی‌ها
+  label_roadmap_overdue: "%{value} دیرکرد"
+  label_rows: ردیف‌ها
+  label_storage_group: فایل‌سیستم فضای ذخیره‌سازی %{identifier}
+  label_view_all_revisions: مشاهده همه بازبینی‌ها
+  label_widget_new: ابزارک جدید
+  label_wiki_dont_show_menu_item: این صفحه ویکی را در پیمایش پروژه نمایش نده
+  label_wiki_edit_plural: ویرایش‌های ویکی
+  label_wiki_page_id: شناسه صفحه ویکی
+  label_wiki_page_plural: صفحه‌های ویکی
+  label_work_package: بسته کاری
+  label_zen_mode: حالت تمرکز
+  ldap_auth_sources:
+    tls_mode:
+      plain_description: یک اتصال رمزنگاری‌نشده به سرور LDAP باز می‌کند. برای محیط عملیاتی توصیه نمی‌شود.
+  ldap_departments:
+    synchronized_trees:
+      form:
+        ou_name_attribute_text: ویژگی در LDAP که برای نام‌گذاری واحد سازمانی استفاده می‌شود (مثلاً «ou»).
+  ldap_groups:
+    synchronized_filters:
+      form:
+        base_dn_text: "DN پایه جستجویی را که برای این فیلتر استفاده می‌شود وارد کنید. باید زیر DN پایه اتصال LDAP\
+          \ انتخاب‌شده باشد. برای استفاده دوباره از DN پایه اتصال، این گزینه را خالی بگذارید\n"
+        member_lookup_attribute_text: "برای استفاده از جستجوی معکوس پیش‌فرض خالی بگذارید: OpenProject کاربرانی را\
+          \ جستجو می‌کند که ویژگی memberOf آن‌ها با DN گروه مطابقت دارد. برای این روش، ویژگی memberOf باید روی رکوردهای\
+          \ کاربر وجود داشته باشد (Active Directory یا OpenLDAP با memberof overlay). برای استفاده از جستجوی رو‌به‌جلو،\
+          \ نام ویژگی روی رکورد گروه را وارد کنید که DN اعضا را فهرست می‌کند. نمونه‌ها: «uniqueMember» (groupOfUniqueNames)،\
+          \ «member» (groupOfNames). این روش برای سرورهای LDAP مناسب است که ویژگی memberOf را روی رکوردهای کاربر\
+          \ نگه نمی‌دارند.\n"
+    synchronized_groups:
+      form:
+        sync_users_text: "با فعال کردن این گزینه، کاربران یافت شده به صورت خودکار در اپن پروجکت ساخته می‌شوند. در\
+          \ غیر این صورت، تنها حساب‌های موجود در اپن پروجکت به گروه‌ها اضافه می‌شوند.\n"
+      help_text_html: "این ماژول به شما اجازه می‌دهد بین گروه‌های LDAP و OpenProject همگام‌سازی برقرار کنید.\n<br/>\n\
+        به‌طور پیش‌فرض، OpenProject از <strong>جستجوی معکوس</strong> استفاده می‌کند: کاربرانی را جستجو می‌کند که\
+        \ ویژگی <em>memberOf</em> آن‌ها با DN گروه مطابقت دارد.\nبرای این روش، ویژگی <em>memberOf</em> باید روی\
+        \ رکوردهای کاربر وجود داشته باشد (Active Directory یا OpenLDAP با memberof overlay).\n<br/>\nاگر سرور LDAP\
+        \ شما <em>memberOf</em> را روی رکوردهای کاربر نگه نمی‌دارد (برای مثال از <em>groupOfUniqueNames</em> با\
+        \ <em>uniqueMember</em> استفاده می‌کند)،\nمی‌توانید <strong>جستجوی رو‌به‌جلو</strong> را با تنظیم <em>ویژگی\
+        \ عضو گروه</em> در فیلتر همگام‌سازی پیکربندی کنید.\n<br/>\nگروه‌ها هر ساعت از طریق یک cron job همگام می‌شوند.\n\
+        [لطفاً مستندات ما درباره این موضوع را ببینید](docs_url).\n"
+  macro_execution_error: خطا در اجرای ماکرو %{macro_name}
+  macro_unknown: ماکرو ناشناخته یا پشتیبانی‌نشده.
+  macros:
+    errors:
+      missing_or_invalid_parameter: پارامتر ماکرو وجود ندارد یا نامعتبر است.
+    include_wiki_page:
+      removed: ماکرو دیگر وجود ندارد.
+    legacy_warning:
+      timeline: این ماکرو قدیمی خط زمانی حذف شده و دیگر در دسترس نیست. می‌توانید قابلیت آن را با ماکرو جدول توکار
+        جایگزین کنید.
+    placeholder: "[جای‌نگهدار] ماکرو %{macro_name}"
+    wiki_child_pages:
+      errors:
+        page_not_found: صفحه ویکی با نام '%{name}' یافت نشد.
+  mail:
+    storages:
+      health:
+        email_notification_settings: تنظیمات اعلان ایمیلی فضای ذخیره‌سازی
+        healthy:
+          subject: فضای ذخیره‌سازی «%{name}» اکنون سالم است!
+          summary: مشکل یکپارچه‌سازی فضای ذخیره‌سازی شما با %{storage_name} اکنون برطرف شده است
+        plaintext:
+          healthy:
+            details: برای جزئیات بیشتر یا انجام اصلاحات لازم می‌توانید به پیکربندی فضای ذخیره‌سازی مراجعه کنید
+            summary: خبر خوب! وضعیت فضای ذخیره‌سازی شما، %{storage_name}، اکنون «سالم» نمایش داده می‌شود.
+          unhealthy:
+            recommendation: توصیه می‌کنیم برای رفع این مشکل به صفحه پیکربندی فضای ذخیره‌سازی بروید
+            summary: وضعیت فضای ذخیره‌سازی شما، %{storage_name}، اکنون «خطا» نمایش داده می‌شود. مشکلی شناسایی کرده‌ایم
+              که ممکن است به توجه شما نیاز داشته باشد.
+        see_storage_settings: مشاهده تنظیمات فضای ذخیره‌سازی
+        unhealthy:
+          subject: فضای ذخیره‌سازی «%{name}» ناسالم است!
+          summary: در یکپارچه‌سازی فضای ذخیره‌سازی شما با %{storage_name} مشکلی وجود دارد
+  mail_body_backup_ready: "درخواست پشتیبان‌گیری شما آماده است. می‌توانید از اینجا دانلود کنید: "
+  mail_body_backup_token_reset_admin_info: پشتیبان‌گیری توکن برای کاربر %{user} بازنشانی(ریست) شد.
+  mail_body_backup_token_reset_user_info: پشتیبان‌گیری توکن شما بازنشانی شد.
+  mail_body_incoming_email_error_logs: گزارش‌های رویداد
+  mail_body_wiki_page_added: صفحه ویکی با شناسه «%{id}» توسط %{author} اضافه شده است.
+  mail_body_wiki_page_updated: صفحه ویکی با شناسه «%{id}» توسط %{author} به‌روزرسانی شده است.
+  mail_subject_backup_ready: پشتیبان‌گیری شما آماده است
+  mail_subject_wiki_content_added: صفحه ویکی «%{id}» اضافه شده است
+  mail_subject_wiki_content_updated: صفحه ویکی «%{id}» به‌روزرسانی شده است
+  meeting:
+    participants:
+      text:
+        manage_participants: اعضای پروژه را جستجو و به‌عنوان شرکت‌کننده به این جلسه اضافه کنید.
+        search_for_members: جستجوی اعضای پروژه
+  menus:
+    admin:
+      api_and_webhooks: API و وب‌هوک‌ها
+      mcp_configurations: پروتکل زمینهٔ مدل (MCP)
+  message_avatar_uploaded: آواتار مورد نظر با موفقیت تغییر کرد
+  my:
+    access_token:
+      token_value_warning: "توجه: این تنها زمانی است که شما رمز دسترسی را می‌بینید، مطمئن شوید که از آن کپی برداری\
+        \ کرده اید."
+  my_account:
+    access_tokens:
+      storages:
+        unknown_storage: فضای ذخیره‌سازی ناشناخته
+    email_reminders:
+      email_alerts:
+        wiki_page_added: صفحه ویکی اضافه شد
+        wiki_page_updated: صفحه ویکی به‌روزرسانی شد
+  notice_account_other_session_expired: همه نشست‌های دیگر مرتبط با حساب شما نامعتبر شده‌اند.
+  notice_auth_stage_wrong_stage: انتظار می‌رفت اعتبارسنجی مرحله '%{expected}' پایان یابد، اما '%{actual}'بازگشت.
+  notice_principals_found_multiple: "%{number} نتیجه یافت شد. \n برای تمرکز روی اولین نتیجه زبانه را فشار دهید."
+  notice_principals_found_single: "یک نتیجه یافت شد. \n برای تمرکز روی آن زبانه را فشار دهید."
+  notice_requires_enterprise_token: توکن سازمانی وجود ندارد یا اجازه دسترسی به این صفحه را نمی‌دهد.
+  oauth_client:
+    labels:
+      label_refresh_token: توکن نوسازی
+      label_request_token: درخواست توکن
+  op_dry_validation:
+    rules:
+      blueprint: طرح الگو
+  open_link_in_a_new_tab: بازکردن پیوند در زبانه جدید
+  overviews:
+    label_home: صفحهٔ اصلی %{workspace_type}
+  pdf_generator:
+    dialog:
+      footer_right:
+        caption: این متن در سمت راست پابرگ همه صفحه‌ها نمایش داده می‌شود.
+  permission_commit_access: دسترسی خواندن/نوشتن به مخزن (کامیت)
+  permission_delete_timelines: حذف خط‌های زمانی
+  permission_edit_project_query: ویرایش پرس‌وجو پروژه
+  permission_edit_timelines: ویرایش خط‌های زمانی
+  permission_edit_wiki_pages: ویرایش صفحه‌های ویکی
+  permission_manage_board_views: مدیریت تابلو‌ها
+  permission_manage_calendars: مدیریت تقویم‌ها
+  permission_manage_ifc_models: وارد کردن و مدیریت مدل‌های IFC
+  permission_manage_public_bcf_queries: مدیریت پرس‌وجو‌های عمومی BCF
+  permission_manage_wiki: مدیریت ویکی
+  permission_save_bcf_queries: ذخیره پرس‌وجو‌های BCF
+  permission_show_board_views: مشاهده بردها
+  permission_view_calendar: نمایش تقویم‌ها
+  permission_view_changesets: مشاهده بازبینی‌های مخزن در OpenProject
+  permission_view_commit_author_statistics: مشاهده آمار نویسندگان کامیت
+  permission_view_ifc_models: مشاهده مدل‌هایIFC
+  permission_view_project_query: مشاهده پرس‌وجو پروژه
+  permission_view_timelines: مشاهده خط‌های زمانی
+  permission_view_wiki_edits: مشاهده تاریخچه ویکی
+  permission_view_wiki_pages: مشاهده ویکی
+  plugin_openproject_auth_plugins:
+    name: افزونه‌های احراز هویت OpenProject
+  plugin_openproject_team_planner:
+    description: دیدگاه‌های برنامه ریزی تیم را فراهم می‌دهد.
+  plugin_openproject_webhooks:
+    description: یک API پلاگین برای پشتیبانی از وب هوک‌های OpenProject برای ادغام بهتر شخص ثالث ارائه می‌دهد.
+  plugin_openproject_xls_export:
+    description: لیست‌های مشکلات را به عنوان صفحات گسترده اکسل (xls.) صادر کنید.
+  project_module_ifc_models: مدل‌های IFC
+  projects:
+    copy:
+      wiki_page_attachments: "صفحه‌های ویکی: پیوست‌ها"
+    settings:
+      backlogs:
+        sharing_form_component:
+          sharing_fallback_description: به‌دلیل نبود طرح سازمانی سازمانی، گزینه‌های اشتراک‌گذاری به اسپرینت‌های
+            خود پروژه محدود هستند. تنظیم فعال فعلی همچنان فعال می‌ماند.
+      creation_wizard:
+        export:
+          description_file_storage_selection: انتخاب کنید کدام‌یک از فضاهای ذخیره‌سازی خارجی پیکربندی‌شده استفاده
+            شود.
+          external_file_storage: فضای ذخیره‌سازی فایل خارجی
+          label_file_link_export: بارگذاری فایل در فضای ذخیره‌سازی خارجی و افزودن پیوند فایل به بسته کاری
+          pdf_file_storage: فضای ذخیره‌سازی فایل PDF
+  reporting:
+    group_by:
+      selected_rows: ردیف‌های انتخاب شده
+  repositories:
+    atom_revision_feed: خوراک مربوط به بازبینی در Atom
+    autofetch_information: "اگر می‌خواهید مخازن هنگام دسترسی به صفحه ماژول مخزن به‌طور خودکار به‌روزرسانی شوند این\
+      \ گزینه را فعال کنید.\nاین شامل دریافت کامیت‌ها از مخزن و Refresh کردن فضای دیسک موردنیاز است."
+    commit_component:
+      empty_message: "<پیام کامیت خالی>"
+    errors:
+      empty_repository: مخزن وجود دارد اما خالی است و هنوز هیچ بازبینی‌ی ندارد.
+    git:
+      instructions:
+        path_encoding: "بازنویسی کدگذاری نویسه مسیر Git (پیش‌فرض: UTF-8)"
+      path_encoding: کدگذاری نویسه مسیر
+    go_to_revision: رفتن به بازبینی
+    storage:
+      setup_documentation_details: 'اگر برای پیکربندی فضای ذخیره‌سازی فایل جدید به کمک نیاز دارید، مستندات را بررسی
+        کنید:'
+      setup_documentation_details_link_text: راه‌اندازی فضای ذخیره‌سازی فایل
+      show_warning_details: برای استفاده از این فضای ذخیره‌سازی فایل، فراموش نکنید ماژول و فضای ذخیره‌سازی مشخص
+        را در تنظیمات هر پروژه موردنظر فعال کنید.
+  resource_management:
+    user_timeline:
+      no_working_time: در این بازه زمان کاری وجود ندارد
+  saml:
+    info:
+      description: "جهت پیکربندی ابزار SAML از این پارامترها استفاده نمایید.\n"
+      title: پارامترهای پیکربندی پروتکل SAML
+    instructions:
+      certificate: "گواهی X509 با قالب PEM را که توسط OpenProject برای امضای درخواست‌های SAML استفاده می‌شود، وارد\
+        \ کنید.\n"
+      icon: "به صورت اختیاری یک URL عمومی برای یک نماد گرافیکی ارائه کنید که در کنار نام ارائه‌دهنده نمایش داده\
+        \ می‌شود.\n"
+      idp_cert: "گواهی عمومی ارائه‌دهنده هویت با قالب X509 PEM را وارد کنید. می‌توانید چندین گواهی را با جدا کردن\
+        \ آنها با یک خط جدید وارد کنید.\n"
+      idp_slo_service_url: "آدرس سرور ارائه‌دهنده احراز هویت.\n"
+      idp_sso_service_url: "آدرس اینترنتی نقطه پایانی ورود به سیستم ارائه‌دهنده هویت.\n"
+      mapping: "نگاشت بین پاسخ SAML و ویژگی‌های کاربر را در OpenProject پیکربندی کنید. شما می‌توانید چندین نام ویژگی\
+        \ را برای جستجو پیکربندی کنید. OpenProject اولین ویژگی موجود را از پاسخ SAML انتخاب می‌کند.\n"
+      mapping_firstname: "ویژگی‌های SAML از پاسخ استفاده شده برای نام وارد شده.\n"
+      mapping_lastname: "ویژگی‌های SAML از پاسخ استفاده شده برای نام خانوادگی وارد شده.\n"
+      mapping_login: "ویژگی‌های SAML از پاسخ مورد استفاده برای ورود به سیستم.\n"
+      mapping_mail: "ویژگی‌های SAML از پاسخ استفاده شده برای ایمیل کاربر.\n"
+      metadata_for_idp: "این اطلاعات ممکن است توسط ارائه‌دهنده هویت SAML شما درخواست شود.\n"
+      metadata_none: "ارائه‌دهنده هویت شما نقطه پایانی فراداده یا گزینه دانلود XML ندارد. می‌توانید آن را به صورت\
+        \ دستی پیکربندی کنید.\n"
+      metadata_url: "ارائه‌دهنده هویت شما یک URL فراداده ارائه می‌دهد.\n"
+      metadata_xml: "ارائه‌دهنده هویت شما یک دانلود XML فراداده ارائه می‌دهد.\n"
+      request_uid: "ویژگی SAML برای درخواست شناسه کاربری داخلی. به طور پیش‌فرض، name_id برای این فیلد استفاده خواهد\
+        \ شد.\n"
+      requested_format: "قالب ویژگی درخواستی. این مقدار قالب ویژگی را در درخواست SAML مشخص می‌کند. برای اطلاعات\
+        \ بیشتر، [مستندات پیکربندی ویژگی‌های درخواستی](docs_url) را مطالعه کنید.\n"
+      signature_method: "الگوریتم امضا را برای استفاده برای امضای درخواست SAML که توسط OpenProject انجام می‌شود\
+        \ انتخاب کنید (پیش‌فرض: %{default_option}).\n"
+      sp_entity_id: "شناسه نهاد ارائه‌دهنده خدمات (SP). گاهی اوقات به عنوان مخاطب نیز شناخته می‌شود. این شناسه مشتری\
+        \ منحصر به فرد نمونه OpenProject است.\n"
+      sp_metadata_endpoint: "این نشانی اینترنتی است که فراداده SAML OpenProject در آن موجود است. به صورت اختیاری\
+        \ از آن برای پیکربندی ارائه‌دهنده هویت خود استفاده کنید.\n"
+    menu_title: ارائه دهندگان SAML
+    metadata_parser:
+      error: "فراداده ارائه‌دهنده هویت بازیابی نشد: %{error}"
+    providers:
+      attribute_mapping_text: "فیلدهای زیر کنترل می‌کنند که کدام ویژگی‌های ارائه شده توسط ارائه‌دهنده هویت SAML\
+        \ برای ارائه ویژگی‌های کاربر در OpenProject استفاده می‌شود\n"
+      label_configuration_details: آدرس‌ها و مدارک سرویس احراز هویت
+      label_configuration_encryption: امضا‌ها و رمزنگاری‌ها
+      label_edit: ویرایش ارائه‌دهنده SAML %{name}
+      metadata:
+        dialog: 'این نشانی اینترنتی است که فراداده SAML OpenProject در آن موجود است. به صورت اختیاری از آن برای
+          پیکربندی ارائه‌دهنده هویت خود استفاده کنید:'
+      no_results_table: هیچ ارائه‌دهنده سخت‌افزار احراز هویتی تعریف نشده است.
+      plural: ارائه‌دهنده‌های سخت‌افزار احراز هویت
+      request_attributes:
+        legend: "این ویژگی‌ها به فراداده SAML XML اضافه می‌شوند تا به ارائه‌دهنده شناسایی مشخص کنند که OpenProject\
+          \ به کدام ویژگی‌ها نیاز دارد. ممکن است همچنان نیاز باشد که ارائه‌دهنده هویت خود را برای ارسال این ویژگی‌ها\
+          \ به صراحت پیکربندی کنید. لطفاً به اسناد IdP خود مراجعه کنید.\n"
+        name: کلید ویژگی‌های درخواستی
+        title: ویژگی‌های درخواستی
+      requested_attributes: ویژگی‌های درخواستی
+      section_texts:
+        configuration: URL های نقطه پایانی را برای ارائه‌دهنده هویت، گواهی‌ها و گزینه‌های SAML دیگر پیکربندی کنید.
+        display_name: نام نمایشی ارائه‌دهنده SAML را پیکربندی کنید.
+        encryption: امضاهای ادعا و رمزگذاری را برای درخواست‌ها و پاسخ‌های SAML پیکربندی کنید.
+        encryption_form: ممکن است به صورت اختیاری بخواهید پاسخ ادعا را رمزگذاری کنید، یا درخواست‌های OpenProject
+          را امضا کنید.
+        mapping: نگاشت بین پاسخ SAML و ویژگی‌های کاربر در OpenProject را به صورت دستی تنظیم کنید.
+        requested_attributes: مجموعه ای از ویژگی‌هایی که در درخواست SAML ارسال شده به ارائه‌دهنده هویت شما درخواست
+          می‌شود را تعریف کنید.
+      seeded_from_env: این ارائه‌دهنده از پیکربندی محیط استخراج شده است. قابل ویرایش نیست.
+      singular: ارائه‌دهنده سخت‌افزار احراز هویت
+  services:
+    errors:
+      models:
+        nextcloud_sync_service:
+          error: خطای غیرمنتظره‌ای رخ داد. مطمئن شوید نمونه Nextcloud قابل دسترسی است و برای اطلاعات بیشتر لاگ‌های
+            فرایند پس‌زمینه در OpenProject را بررسی کنید
+        one_drive_sync_service:
+          error: خطای غیرمنتظره‌ای رخ داد. مطمئن شوید OneDrive قابل دسترسی است و برای اطلاعات بیشتر لاگ‌های فرایند
+            پس‌زمینه در OpenProject را بررسی کنید.
+        sharepoint_sync_service:
+          error: خطای غیرمنتظره‌ای رخ داد. مطمئن شوید OneDrive قابل دسترسی است و برای اطلاعات بیشتر لاگ‌های فرایند
+            پس‌زمینه در OpenProject را بررسی کنید
+  setting_after_first_login_redirect_url: تغییر مسیر اولین ورود
+  setting_after_first_login_redirect_url_text_html: "مسیری برای هدایت کاربران پس از اولین ورود تنظیم کنید. اگر خالی\
+    \ باشد، برای تور آشنایی به صفحه خانه هدایت می‌شوند. <br/> نمونه: <code>/my/page</code>"
+  setting_after_login_default_redirect_url: تغییر مسیر پس از ورود
+  setting_after_login_default_redirect_url_example_html: "اگر Back Link ارائه نشده باشد، مسیر پیش‌فرضی برای تغییر\
+    \ مسیر کاربران پس از ورود تنظیم کنید. اگر تنظیم نشود به صفحه خانه هدایت می‌شود. <br/> نمونه: %{example_code}\n"
+  setting_apiv3_cors_origins_instructions_html: "اگر CORS فعال باشد، این Originها اجازه دسترسی به OpenProject API\
+    \ را دارند. <br/> برای نحوه تعیین مقادیر مورد انتظار، [مستندات سربرگ مربوط به Origin](docs_url) را ببینید.\n"
+  setting_apiv3_docs_enabled_instructions_warning: "توجه داشته باشید فعال‌کردن مستندات API روی سیستم عملیاتی ممکن\
+    \ است اطلاعات حساس را افشا کند یا در صورت بی‌احتیاطی باعث از دست‌رفتن تصادفی داده شود. توصیه می‌کنیم این تنظیم\
+    \ را فقط برای توسعه فعال کنید.\n"
+  setting_apiv3_write_readonly_attributes_warning: "این تنظیم برای مواردی مانند درون‌ریزی داده کاربرد دارد، اما\
+    \ به مدیران اجازه می‌دهد ایجاد موارد را به نام کاربران دیگر انجام دهند. بااین‌حال همه درخواست‌های ایجاد با نویسنده\
+    \ واقعی گزارش رویداد می‌شوند.\n"
+  setting_cache_formatted_text: حافظه نهان متن قالب‌بندی‌شده
+  setting_commit_logs_encoding: کدگذاری نویسه پیام‌های کامیت
+  setting_default_projects_internal_comments_caption: این تنظیم برای پروژه‌های جدیدی اعمال می‌شود که بدون الگو ایجاد
+    می‌شوند. برای استفاده از نظرات داخلی به افزونه سازمانی نیاز دارید.
+  setting_emails_footer: پابرگ ایمیل‌ها
+  setting_emails_header: سربرگ ایمیل‌ها
+  setting_enforce_tracking_start_and_end_times: درخواست زمان‌های شروع و پایان
+  setting_feeds_enabled: فعال‌سازی خوراک‌ها
+  setting_feeds_limit: محدودیت محتوای خوراک
+  setting_jalali_calendar: استفاده از تقویم هجری شمسی در زبان فارسی
+  setting_jalali_calendar_caption: کاربران زبان فارسی تاریخ‌ها را در تقویم هجری شمسی می‌بینند و وارد می‌کنند.
+  setting_project_gantt_query_text: می‌توانید پرس‌وجو مورد استفاده برای نمایش نمودار گانت از صفحه نمای کلی پروژه
+    را تغییر دهید.
+  setting_registration_footer_caption: این متن در پابرگ صفحه ثبت‌نام نمایش داده می‌شود. برای قالب‌بندی متن هر زبان
+    انتخاب‌شده از ویرایشگر HTML استفاده کنید.
+  setting_repositories_automatic_managed_vendor: نوع سازنده مخزن خودکار
+  setting_repositories_encodings: کدگذاری‌های نویسه مخزن
+  setting_repository_log_display_limit: حداکثر تعداد بازبینی‌های نمایش‌داده‌شده در گزارش رویداد فایل
+  setting_repository_storage_cache_minutes: حافظه نهان اندازه دیسک مخزن
+  setting_session_ttl: زمان انقضای نشست پس از عدم فعالیت
+  setting_session_ttl_enabled: نشست منقضی می‌شود
+  setting_show_work_package_attachments: نمایش پیش‌فرض پیوست‌ها در زبانه فایل‌ها
+  setting_user_default_timezone: منطقه زمانی پیش‌فرض کاربران
+  setting_work_package_multiple_categories: چند دسته‌بندی
+  settings:
+    attachments:
+      show_work_package_attachments: "غیرفعال‌کردن این گزینه، فهرست پیوست‌ها را در زبانه فایل‌های بسته کاری برای\
+        \ پروژه‌های جدید پنهان می‌کند. فایل‌های پیوست‌شده در توضیحات بسته کاری همچنان در فضای ذخیره‌سازی داخلی پیوست‌ها\
+        \ بارگذاری خواهند شد.\n"
+    authentication:
+      omniauth_direct_login_hint_html: "اگر این گزینه فعال باشد، درخواست‌های ورود به ارائه‌دهنده OmniAuth پیکربندی‌شده\
+        \ تغییر مسیر می‌شوند. Dropdown ورود و صفحه ورود غیرفعال خواهند شد. <br/> <strong>توجه:</strong> مگر اینکه\
+        \ ورود با گذرواژه را نیز غیرفعال کنید، کاربران با وجود فعال‌بودن این گزینه همچنان می‌توانند با مراجعه به\
+        \ صفحه ورود <code>%{internal_path}</code> به‌صورت داخلی وارد شوند.\n"
+    project_attributes:
+      sections:
+        display_representation:
+          overview:
+            main_area:
+              description: همه ویژگی‌های پروژه را به‌صورت ابزارک‌های مستقل در بخش اصلی نمای کلی پروژه اضافه کنید.
+    project_initiation_request:
+      blankslate:
+        description: OpenProject می‌تواند راهنمای گام‌به‌گام گام‌به‌گامی ایجاد کند تا مدیران پروژه درخواست آغاز
+          پروژه را تکمیل کنند. می‌توانید تعیین کنید کدام ویژگی‌های پروژه شامل شوند و با سند خروجی چه کاری انجام
+          شود. برای شروع پیکربندی راهنمای گام‌به‌گام آن را اینجا فعال کنید.
+      disable_dialog:
+        confirmation_message: راهنمای گام‌به‌گام درخواست آغاز پروژه دیگر برای پروژه‌های جدید مبتنی بر این الگو در
+          دسترس نخواهد بود. مدیران و مالکان پروژه باید اطلاعات مربوط را در نمای کلی پروژه به‌صورت دستی پیکربندی
+          و تکمیل کنند.
+      name:
+        options:
+          project_creation_wizard: راهنمای گام‌به‌گام ایجاد پروژه
+          project_mandate: حکم پروژه
+      wizard_status_button:
+        project_creation_wizard: بازکردن راهنمای گام‌به‌گام ایجاد پروژه
+  sharing:
+    project_queries:
+      upsell:
+        message: اشتراک‌گذاری فهرست پروژه با کاربران مشخص یک افزونه سازمانی است.
+  storages:
+    instructions:
+      type_link_text: «Integration OpenProject»
+    page_titles:
+      project_settings:
+        members_connection_status_for_storage: "وضعیت اتصال اعضا: %{storage}"
+  text_comment_wiki_page: "دیدگاه برای صفحه ویکی: %{page}"
+  text_custom_export_footer_instructions: "خروجی‌های PDF یک عنصر گرافیکی در سمت چپ پابرگ خواهند داشت. این تصویر\
+    \ باید فایل PNG یا JPEG با عرض تقریبی ۲۰۰ پیکسل باشد.\n"
+  text_destroy_time_and_cost_entries: ساعت‌ها و هزینه‌های گزارش شده را حذف کنید
+  text_github_comment_user_info: "کاربر OpenProject که کلید API او باید برای احراز هویت درخواست‌های وب‌هوک ورودی\
+    \ استفاده شود. در صورت تنظیم، درخواست‌هایی که با اعتبارنامه کاربر دیگری احراز هویت شوند رد می‌شوند. این کاربر\
+    \ همچنین دیدگاه‌های خودکار وضعیت استقرار را روی بسته‌های کاری ثبت می‌کند. اگر تنظیم نشود، کاربر سیستم به‌صورت\
+    \ پیش‌فرض استفاده می‌شود.\n"
+  text_github_webhook_secret_info: "توکن محرمانه‌ای که هنگام پیکربندی وب‌هوک با GitHub به اشتراک گذاشته می‌شود.\
+    \ در صورت تنظیم، OpenProject هدر X-Hub-Signature-256 را برای هر درخواست ورودی بررسی می‌کند و payloadهای نامطابق\
+    \ را رد می‌کند. برای ردکردن اعتبارسنجی خالی بگذارید (توصیه نمی‌شود).\n"
+  text_github_webhook_secret_missing_warning: "هیچ رمز وب‌هوک پیکربندی نشده است. هر درخواستی به نقطه پایانی وب‌هوک\
+    \ گیت‌هاب بدون اعتبارسنجی پذیرفته می‌شود و ممکن است به عاملان غیرمجاز اجازه جعل رویدادها را بدهد. تنظیم یک رمز\
+    \ قویاً توصیه می‌شود.\n"
+  text_rename_wiki_page: تغییرنام صفحه ویکی
+  text_repository_usernames_mapping: "کاربر OpenProject نگاشت‌شده به هر نام کاربری موجود در گزارش رویداد مخزن را\
+    \ انتخاب یا به‌روزرسانی کنید.\nکاربرانی با نام کاربری یا ایمیل یکسان در OpenProject و مخزن به‌طور خودکار نگاشت\
+    \ می‌شوند."
+  text_table_difference_description: در این جدول ورودی‌های منفرد %{entries} نمایش داده می‌شوند. برای مشاهده تفاوت
+    بین هر دو ورودی، ابتدا کادرهای انتخاب مربوطه را در جدول انتخاب کنید. با کلیک روی دکمه زیر جدول، تفاوت‌ها نمایش
+    داده می‌شوند.
+  text_wiki_page_comment_caption: این مورد فقط در تاریخچه ویکی قابل مشاهده خواهد بود.
+  text_work_packages_ref_in_commit_messages: ارجاع و Fix کردن بسته‌های کاری در پیام‌های کامیت
+  time:
+    formats:
+      default: "%Y/%m/%d %H:%M"
+      time: "%H:%M"
+  two_factor_authentication:
+    remember:
+      active_session_notice: "حساب شما یک کوکی یادآوری فعال تا %{expires_on} دارد. این کوکی به شما اجازه می‌دهد\
+        \ تا آن زمان بدون عامل دوم وارد حساب شوید.\n"
+      clear_cookie: حذف همه نشست‌های 2FA به‌یادمانده.
+      cookie_removed: همه نشست‌های 2FA به‌یادمانده حذف شدند.
+      dont_ask_again: ایجاد کوکی برای به‌یادسپاری احراز هویت 2FA روی این کلاینت به‌مدت %{days} روز.
+      other_active_session_notice: حساب شما در نشست دیگری کوکی یادآوری فعال دارد.
+    settings:
+      text_configuration: این مقادیر پیکربندی کنونی کل برنامه را نشان می‌دهند. تنظیماتی را که پیکربندی اجباری کرده
+        است نمی‌توانید غیرفعال کنید و راهبردهای فعال را نیز نمی‌توانید تغییر دهید، زیرا به راه‌اندازی دوبارهٔ سرور
+        نیاز دارند.
+  types:
+    edit:
+      export_configuration:
+        artefact_export:
+          file_link:
+            caption: PDF تولیدشده در فضای ذخیره‌سازی مدیریت‌شده خودکار Nextcloud مربوط به پروژه بارگذاری و از بسته
+              کاری به آن پیوند داده می‌شود. بسته‌های کاری پروژه‌های بدون چنین فضای ذخیره‌سازی‌ای نادیده گرفته می‌شوند.
+            label: بارگذاری فایل در فضای ذخیره‌سازی خارجی و افزودن پیوند فایل به بسته کاری
+          unavailable: در دسترس نیست؛ فضای ذخیره‌سازی مدیریت‌شده خودکار Nextcloud پیکربندی نشده است
+      form_configuration:
+        blankslate_description: با دکمه بالا گروه اضافه کنید یا ویژگی‌ها را از پنل چپ بکشید.
+        drag_to_activate: برای فعال‌کردن، فیلدها را از اینجا بکشید
+        drag_to_reorder: برای تغییر ترتیب بکشید
+        edit_query: ویرایش پرس‌وجو
+        empty_group_hint: ویژگی‌ها را اینجا بکشید
+        invalid_query: پیکربندی پرس‌وجو توکار نامعتبر است.
+  user:
+    confirm_status_change: شما در حال تغییر وضعیت '%{name}' هستید. آیا می‌خواهید ادامه دهید؟
+  users:
+    invite_user_modal:
+      type:
+        placeholder_user:
+          title_no_ee: کاربر جایگزین (فقط افزونه نسخه سازمانی)
+    sessions:
+      browser_session: (نشست مرورگر)
+      deletion_warning: مطمئنید می‌خواهید این نشست را لغو کنید؟ در این دستگاه از سیستم خارج خواهید شد.
+      may_not_delete_current: نمی‌توانید نشست فعلی خود را حذف کنید.
+      title: مدیریت نشست
+  warning_user_limit_reached_instructions: "به سقف کاربران رسیده‌اید (%{current}/%{max} کاربر فعال). برای ارتقای\
+    \ طرح سازمانی و افزودن کاربران بیشتر با sales@openproject.com تماس بگیرید.\n"
+  webhooks:
+    outgoing:
+      deliveries:
+        body: بدنه
+        headers: سرآیندها
+        no_results_table: در روزهای گذشته هیچ ارسالی برای این وب‌هوک انجام نشده است.
+      form:
+        enabled:
+          description: "وقتی این گزینه فعال باشد، وب‌هوک با رویدادهای انتخاب‌شده اجرا می‌شود. برای غیرفعال‌کردن\
+            \ وب‌هوک علامت را بردارید.\n"
+        events:
+          description: رویدادهایی را که این وب‌هوک را فعال می‌کنند انتخاب کنید.
+        project_ids:
+          description: انتخاب کنید این وب‌هوک برای کدام پروژه‌ها اجرا شود.
+        secret:
+          description: "اگر تنظیم شود، OpenProject از این مقدار محرمانه برای امضای محموله وب‌هوک استفاده می‌کند.\n"
+      label_add_new: افزودن وب‌هوک جدید
+      label_edit: ویرایش وب‌هوک
+      no_results_table: هنوز وب‌هوک‌ی تعریف نشده است.
+      status:
+        disabled: وب‌هوک غیرفعال است
+        disabled_text: برای فعال‌کردن وب‌هوک روی دکمه ویرایش کلیک کنید.
+        enabled: وب‌هوک فعال است
+        enabled_text: وب‌هوک برای رویدادهای تعریف‌شده زیر محموله ارسال خواهد کرد.
+    plural: وب‌هوک‌ها
+    singular: وب‌هوک
+  wiki:
+    index:
+      no_results_content_text: افزودن صفحه ویکی جدید
+    no_results_title_text: در حال حاضر هیچ صفحه ویکی وجود ندارد.
+    page_not_editable_index: صفحه درخواستی (هنوز) وجود ندارد. به فهرست همه صفحه‌های ویکی هدایت شدید.
+    print_hint: محتوای این صفحه ویکی بدون نوارهای پیمایش چاپ خواهد شد.
+  wiki_menu_item_delete_not_permitted: آیتم منوی ویکی مربوط به تنها صفحه ویکی قابل حذف نیست.
+  wiki_menu_item_new_main_item_explanation: "در حال حذف تنها آیتم اصلی منوی ویکی هستید. اکنون باید صفحه ویکی دیگری\
+    \ انتخاب کنید تا آیتم اصلی جدید برای آن تولید شود. برای حذف ویکی، مدیران پروژه می‌توانند ماژول ویکی را غیرفعال\
+    \ کنند.\n"
+  wikis:
+    buttons:
+      wiki_page: صفحه ویکی
+    create_new_wiki_page_dialog:
+      title: ایجاد صفحه ویکی جدید
+    index:
+      column_name: صفحه ویکی
+    inline_wiki_page_dialog:
+      title_create: ایجاد صفحه ویکی جدید
+    page_link_forms:
+      labels:
+        wiki_page: صفحه ویکی
+      search:
+        placeholder: جستجوی صفحهٔ ویکی (یا واردکردن URL آن)

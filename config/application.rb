@@ -176,6 +176,12 @@ module OpenProject
 
     # Add locales from crowdin translations to i18n
     config.i18n.load_path += Dir[Rails.root.join("config/locales/crowdin/*.{rb,yml}").to_s]
+
+    # The Persian wording of this distribution takes precedence over the translations from crowdin,
+    # including those the modules add in their initializers.
+    initializer "openproject.persian_wording" do |app|
+      app.config.i18n.load_path += Rails.root.glob("config/locales/persian/*.yml").map(&:to_s)
+    end
     config.i18n.default_locale = :en
     # Fall back to default locale
     config.i18n.fallbacks = true
