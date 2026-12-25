@@ -113,6 +113,28 @@ RSpec.describe Exports::PDF::Components::Gantt::GanttBuilder do
     end
   end
 
+  context "with the Jalali calendar" do
+    let(:pdf) { Exports::PDF::Common::View.new(:fa).document }
+    let(:builder_class) { Exports::PDF::Components::Gantt::GanttBuilderMonths }
+    let(:start_date) { Date.new(2026, 12, 22) }
+    let(:days) { 30 }
+    let(:page) { first_pages.first }
+
+    around { |example| I18n.with_locale(:fa) { example.run } }
+
+    it "has a column for each Jalali month" do
+      expect(page.columns.map(&:date)).to eq([Date.new(2027, 1, 20)])
+      expect(page.header_cells.map(&:text)).to eq(["1405", "Q4", I18n.l(start_date, format: "%b")])
+    end
+
+    it "fills the column with a work package that lasts the whole month" do
+      shape = page.rows.first.shape
+
+      expect(shape.left).to be_within(0.001).of(page.columns.first.left)
+      expect(shape.right).to be_within(0.001).of(page.columns.first.right)
+    end
+  end
+
   describe "text column header cells" do
     let(:row_count) { 40 }
 

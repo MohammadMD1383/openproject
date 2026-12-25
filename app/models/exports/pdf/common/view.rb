@@ -42,6 +42,9 @@ class Exports::PDF::Common::View
     fonts: [
       { name: "GoNotoKurrent", path: "noto-kurrent" }
     ],
+    arabic: [
+      { name: "VazirmatnFD", path: "vazirmatn" }
+    ],
     symbols: [
       { name: "NotoEmoji", path: "noto-emoji" },
       { name: "NotoSansSymbols2", path: "noto-symbols" },
@@ -54,7 +57,10 @@ class Exports::PDF::Common::View
   end
 
   def self.default_font
-    valid_custom_font? ? CUSTOM_FONT_NAME : FONT_SPEC[:latin].first[:name]
+    return CUSTOM_FONT_NAME if valid_custom_font?
+
+    script = OpenProject::Internationalization::TextDirection.rtl? ? :arabic : :latin
+    FONT_SPEC[script].first[:name]
   end
 
   def self.valid_custom_font?
@@ -100,7 +106,7 @@ class Exports::PDF::Common::View
   end
 
   def fallback_fonts
-    FONT_SPEC[:fonts].pluck(:name).concat fallback_symbol_fonts
+    FONT_SPEC.values_at(:arabic, :latin, :fonts).flatten.pluck(:name).concat fallback_symbol_fonts
   end
 
   def fallback_symbol_fonts
@@ -112,6 +118,7 @@ class Exports::PDF::Common::View
   def register_fonts!(document)
     register_custom_font!(document) if Exports::PDF::Common::View.valid_custom_font?
     register_font_group!(:latin, :register_full_font!, document)
+    register_font_group!(:arabic, :register_base_font!, document)
     register_font_group!(:fonts, :register_base_font!, document)
     register_font_group!(:mono, :register_full_font!, document)
   end

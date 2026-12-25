@@ -33,6 +33,7 @@ module Exports::PDF::Common::Text
   FALLBACK_CAP_HEIGHT_RATIO = 0.7
 
   def paint_fitted_text(text, left, top, width, height, size:, max_lines:, style: :normal, align: :left)
+    text = OpenProject::RightToLeft::ArabicShaper.shape(text)
     font_options = { size:, style:, leading: 0 }
     lines = fit_lines(text, width, height, max_lines, font_options)
     return if lines.empty?

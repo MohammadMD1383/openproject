@@ -31,9 +31,8 @@ module Exports::PDF::Components::Gantt
   class GanttBuilderQuarters < GanttBuilder
     def build_column_dates_range(range)
       range
-        .map { |d| [d.year, d.quarter] }
+        .map { |d| quarter_of(d).last }
         .uniq
-        .map { |year, quarter| Date.new(year, quarter * 3, -1) }
     end
 
     def header_row_parts
@@ -45,35 +44,30 @@ module Exports::PDF::Components::Gantt
     end
 
     def calc_start_offset(work_package, date)
+      quarter = quarter_of(date)
       start_date = work_package.start_date || work_package.due_date
-      return 0 if start_date <= date.beginning_of_quarter
+      return 0 if start_date <= quarter.first
 
-      width_per_day = @column_width.to_f / days_of_quarter(date)
-      day_in_quarter = day_in_quarter(start_date) - 1
-      day_in_quarter * width_per_day
+      width_per_day = @column_width.to_f / quarter.count
+      (start_date - quarter.first).to_i * width_per_day
     end
 
     def calc_end_offset(work_package, date)
+      quarter = quarter_of(date)
       end_date = work_package.due_date || work_package.start_date
-      return 0 if end_date >= date.end_of_quarter
+      return 0 if end_date >= quarter.last
 
-      width_per_day = @column_width.to_f / days_of_quarter(date)
-      day_in_quarter = day_in_quarter(end_date)
-      @column_width - (day_in_quarter * width_per_day)
-    end
-
-    def day_in_quarter(date)
-      date.yday - date.beginning_of_quarter.yday + 1
-    end
-
-    def days_of_quarter(date)
-      (1..3).sum { |q| Date.new(date.year, (date.quarter * 3) - 3 + q, -1).day }
+      width_per_day = @column_width.to_f / quarter.count
+      @column_width - (((end_date - quarter.first).to_i + 1) * width_per_day)
     end
 
     def wp_on_quarter?(work_package, date)
       start_date, end_date = wp_dates(work_package)
-      (start_date.beginning_of_quarter..end_date.end_of_quarter)
-        .cover?(date)
+      (quarter_of(start_date).first..quarter_of(end_date).last).cover?(date)
+    end
+
+    def quarter_of(date)
+      OpenProject::Internationalization::JalaliDate.all_quarter(date)
     end
   end
 end

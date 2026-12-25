@@ -83,6 +83,15 @@ module OpenProject
           from(date).beginning_of_month.then { |first| first.to_date..(first.next_month.to_date - 1) }
         end
 
+        # The first to the last day of the quarter that includes the date in the calendar of the current locale
+        def all_quarter(date)
+          return date.all_quarter unless active?
+
+          local = from(date)
+          first = new(local.year, (((local.month - 1) / 3) * 3) + 1, 1)
+          first.to_date..(first.advance_months(3).to_date - 1)
+        end
+
         # Moves the date by whole calendar months in the calendar of the current locale
         def advance_months(date, months)
           active? ? from(date).advance_months(months).to_date : date.advance(months:)

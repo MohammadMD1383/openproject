@@ -31,7 +31,7 @@ module Exports::PDF::Components::Gantt
   class GanttBuilderMonths < GanttBuilder
     def build_column_dates_range(range)
       range
-        .map { |d| Date.new(d.year, d.month, -1) }
+        .map { |d| month_of(d).last }
         .uniq
     end
 
@@ -44,29 +44,30 @@ module Exports::PDF::Components::Gantt
     end
 
     def calc_start_offset(work_package, date)
-      test_date = Date.new(date.year, date.month, 1)
+      month = month_of(date)
       start_date = work_package.start_date || work_package.due_date
-      return 0 if start_date <= test_date
+      return 0 if start_date <= month.first
 
-      width_per_day = @column_width.to_f / date.end_of_month.day
-      day_in_month = start_date.day - 1
-      day_in_month * width_per_day
+      width_per_day = @column_width.to_f / month.count
+      (start_date - month.first).to_i * width_per_day
     end
 
     def calc_end_offset(work_package, date)
+      month = month_of(date)
       end_date = work_package.due_date || work_package.start_date
-      test_date = Date.new(date.year, date.month, -1)
-      return 0 if end_date >= test_date
+      return 0 if end_date >= month.last
 
-      width_per_day = @column_width.to_f / test_date.day
-      day_in_month = end_date.day
-      @column_width - (day_in_month * width_per_day)
+      width_per_day = @column_width.to_f / month.count
+      @column_width - (((end_date - month.first).to_i + 1) * width_per_day)
     end
 
     def wp_on_month?(work_package, date)
       start_date, end_date = wp_dates(work_package)
-      (Date.new(start_date.year, start_date.month, 1)..Date.new(end_date.year, end_date.month, -1))
-        .cover?(date)
+      (month_of(start_date).first..month_of(end_date).last).cover?(date)
+    end
+
+    def month_of(date)
+      OpenProject::Internationalization::JalaliDate.all_month(date)
     end
   end
 end

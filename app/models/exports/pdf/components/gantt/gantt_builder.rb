@@ -317,8 +317,8 @@ module Exports::PDF::Components::Gantt
     # @return [Array<GanttDataHeaderCell>]
     def build_header_cells_years(top, height, columns)
       build_header_cells_parts(columns, top, height,
-                               ->(date) { date.year },
-                               ->(date, year) { date.year == year },
+                               ->(date) { localized(date).year },
+                               ->(date, year) { localized(date).year == year },
                                ->(year) { year.to_s })
     end
 
@@ -329,10 +329,8 @@ module Exports::PDF::Components::Gantt
     # @return [Array<GanttDataHeaderCell>]
     def build_header_cells_quarters(top, height, columns)
       build_header_cells_parts(columns, top, height,
-                               ->(date) { [date.year, date.quarter] },
-                               ->(date, quarter_tuple) {
-                                 date.year == quarter_tuple[0] && date.quarter == quarter_tuple[1]
-                               },
+                               ->(date) { year_and_quarter(date) },
+                               ->(date, quarter_tuple) { year_and_quarter(date) == quarter_tuple },
                                ->(quarter_tuple) { "Q#{quarter_tuple[1]}" })
     end
 
@@ -343,9 +341,9 @@ module Exports::PDF::Components::Gantt
     # @return [Array<GanttDataHeaderCell>]
     def build_header_cells_months(top, height, columns)
       build_header_cells_parts(columns, top, height,
-                               ->(date) { [date.year, date.month] },
-                               ->(date, month_tuple) { date.year == month_tuple[0] && date.month == month_tuple[1] },
-                               ->(month_tuple) { I18n.l(Date.new(month_tuple[0], month_tuple[1], 1), format: "%b") })
+                               ->(date) { OpenProject::Internationalization::JalaliDate.all_month(date).first },
+                               ->(date, month) { OpenProject::Internationalization::JalaliDate.all_month(date).first == month },
+                               ->(month) { I18n.l(month, format: "%b") })
     end
 
     def build_header_cells_weeks(top, height, columns)
@@ -361,7 +359,16 @@ module Exports::PDF::Components::Gantt
     # @param [Array<GanttDataColumn>] columns
     # @return [Array<GanttDataHeaderCell>]
     def build_header_cells_days(top, height, columns)
-      columns.map { |column| build_header_cell(column.date.day.to_s, top, height, [column]) }
+      columns.map { |column| build_header_cell(localized(column.date).day.to_s, top, height, [column]) }
+    end
+
+    # The date in the calendar of the user
+    def localized(date)
+      OpenProject::Internationalization::JalaliDate.localized(date)
+    end
+
+    def year_and_quarter(date)
+      localized(date).then { |local| [local.year, ((local.month - 1) / 3) + 1] }
     end
 
     # Builds dependency lines between the work packages

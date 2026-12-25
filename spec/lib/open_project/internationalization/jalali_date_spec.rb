@@ -79,6 +79,20 @@ RSpec.describe OpenProject::Internationalization::JalaliDate do
     end
   end
 
+  describe ".all_quarter" do
+    let(:date) { Date.new(2026, 12, 25) }
+
+    it "covers the season in Persian" do
+      I18n.with_locale(:fa) do
+        expect(described_class.all_quarter(date)).to eq(Date.new(2026, 12, 22)..Date.new(2027, 3, 20))
+      end
+    end
+
+    it "covers the Gregorian quarter in other locales" do
+      expect(described_class.all_quarter(date)).to eq(date.all_quarter)
+    end
+  end
+
   describe "localization" do
     let(:date) { Date.new(2026, 12, 25) }
     let(:time) { Time.utc(2026, 12, 25, 14, 5) }
