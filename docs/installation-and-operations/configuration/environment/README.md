@@ -284,6 +284,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_INTERNAL__PASSWORD__CONFIRMATION` | `true` | Require password confirmations for certain administrative actions |
 | `OPENPROJECT_INTERNAL__WIKI__PROVIDER` | `{}` | Overwrite settings of the internal wiki provider through environment variables |
 | `OPENPROJECT_INVITATION__EXPIRATION__DAYS` | `7` | Activation email expires after |
+| `OPENPROJECT_JALALI__CALENDAR` | `true` | Show dates in the Jalali (Solar Hijri) calendar to users with Persian as their language |
 | `OPENPROJECT_JOURNAL__AGGREGATION__TIME__MINUTES` | `5` | Aggregation period |
 | `OPENPROJECT_LDAP__DEPARTMENTS__DISABLE__SYNC__JOB` | `false` | Deactivate regular synchronization job for departments in case scheduled as a separate cronjob |
 | `OPENPROJECT_LDAP__FORCE__NO__PAGE` | `nil` | Force LDAP to respond as a single page, in case paged responses do not work with your server. |
