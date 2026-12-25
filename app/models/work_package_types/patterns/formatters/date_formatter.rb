@@ -33,7 +33,12 @@ module WorkPackageTypes
       class DateFormatter
         class << self
           def call(value, _format)
-            value&.strftime(Setting.date_format || "%Y-%m-%d")
+            return if value.nil?
+
+            format = Setting.date_format || "%Y-%m-%d"
+            locale = Setting.default_language
+            jalali = OpenProject::Internationalization::JalaliDate.active?(locale)
+            jalali ? ::I18n.l(value, format:, locale:) : value.strftime(format)
           end
 
           def available_formats

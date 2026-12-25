@@ -28,6 +28,7 @@
 import moment from 'moment';
 import { I18n } from 'i18n-js';
 import { getMetaElement } from './globals/global-helpers';
+import { initializeJalaliCalendar } from './init-jalali';
 
 export function initializeLocale(
   loadLocale = (locale:string) => import(`../../../locales/${locale}.json`),
@@ -61,6 +62,10 @@ export function initializeLocale(
         doy: 7 + firstDayOfWeek - firstWeekOfYear,
       },
     });
+  }
+
+  if (getInitializerValue('calendar') === 'jalali') {
+    initializeJalaliCalendar();
   }
 
   // Override the default pluralization function to allow

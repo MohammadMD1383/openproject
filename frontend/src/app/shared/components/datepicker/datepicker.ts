@@ -40,6 +40,8 @@ import FlatpickrOptions = flatpickr.Options.Options;
 import DateOption = Options.DateOption;
 import { DayResourceService } from 'core-app/core/state/days/day.service';
 import { asapScheduler, observeOn, Subscription } from 'rxjs';
+import { formatInCalendar, isJalaliCalendar, JALALI_MONTHS } from 'core-common/calendar/jalali';
+import { showJalaliDates } from 'core-common/calendar/jalali-date-input';
 
 export class DatePicker {
   private datepickerFormat = 'Y-m-d';
@@ -68,6 +70,10 @@ export class DatePicker {
 
   private initialize(options:FlatpickrOptions) {
     const mergedOptions = Object.assign({}, this.defaultOptions, options);
+
+    if (isJalaliCalendar() && !mergedOptions.altInput && this.datepickerTarget instanceof HTMLInputElement) {
+      showJalaliDates(this.datepickerTarget);
+    }
 
     let datePickerInstances:Instance|Instance[];
     if (this.datepickerTarget) {
@@ -132,7 +138,7 @@ export class DatePicker {
     return {
       weekNumbers: true,
       getWeek(dateObj:Date) {
-        return moment(dateObj).format('W');
+        return formatInCalendar(moment(dateObj), 'W');
       },
       dateFormat: this.datepickerFormat,
       defaultDate: this.date,
@@ -141,7 +147,7 @@ export class DatePicker {
           shorthand: this.I18n.t('date.abbr_day_names'),
           longhand: this.I18n.t('date.day_names'),
         },
-        months: {
+        months: isJalaliCalendar() ? { shorthand: JALALI_MONTHS, longhand: JALALI_MONTHS } : {
           shorthand: this.I18n.t<string[]>('date.abbr_month_names').slice(1),
           longhand: this.I18n.t<string[]>('date.month_names').slice(1),
         },

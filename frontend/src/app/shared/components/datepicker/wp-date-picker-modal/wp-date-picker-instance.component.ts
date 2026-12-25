@@ -40,6 +40,7 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
 import { fromEvent } from 'rxjs';
 import { filter } from 'rxjs/operators';
+import { dateInCalendarMonth } from 'core-common/calendar/jalali';
 
 export type DateMode = 'single'|'range';
 
@@ -191,7 +192,7 @@ export class OpWpDatePickerInstanceComponent extends UntilDestroyedMixin impleme
 
     if (dates.length === 0 || jumpToDate === null) {
       // if no dates are selected, jump to the month and year previously displayed
-      const dateBefore = new Date(Date.UTC(yearBefore, monthBefore, 2));
+      const dateBefore = dateInCalendarMonth(yearBefore, monthBefore);
       this.datePickerInstance.datepickerInstance.jumpToDate(dateBefore, false);
     } else if ((monthNow === monthBefore + 1 && yearNow === yearBefore)
               || (monthNow === 0 && monthBefore === 11 && yearNow === yearBefore + 1)) {

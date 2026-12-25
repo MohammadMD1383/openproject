@@ -31,6 +31,7 @@ import { OnInit, Directive, inject } from '@angular/core';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { QueryFilterInstanceResource } from 'core-app/features/hal/resources/query-filter-instance-resource';
+import { formatInCalendar } from 'core-common/calendar/jalali';
 
 @Directive()
 export abstract class AbstractDateTimeValueController extends UntilDestroyedMixin implements OnInit {
@@ -77,19 +78,19 @@ export abstract class AbstractDateTimeValueController extends UntilDestroyedMixi
       return this.I18n.t(
  'js.filter.time_zone_converted.two_values',
         {
-          from: this.lowerBoundary.format('YYYY-MM-DD HH:mm'),
-          to: this.upperBoundary.format('YYYY-MM-DD HH:mm'),
+          from: formatInCalendar(this.lowerBoundary, 'YYYY-MM-DD HH:mm'),
+          to: formatInCalendar(this.upperBoundary, 'YYYY-MM-DD HH:mm'),
         },
 );
     } if (this.upperBoundary) {
       return this.I18n.t(
  'js.filter.time_zone_converted.only_end',
-        { to: this.upperBoundary.format('YYYY-MM-DD HH:mm') },
+        { to: formatInCalendar(this.upperBoundary, 'YYYY-MM-DD HH:mm') },
 );
     } if (this.lowerBoundary) {
       return this.I18n.t(
 'js.filter.time_zone_converted.only_start',
-        { from: this.lowerBoundary.format('YYYY-MM-DD HH:mm') },
+        { from: formatInCalendar(this.lowerBoundary, 'YYYY-MM-DD HH:mm') },
 );
     }
 

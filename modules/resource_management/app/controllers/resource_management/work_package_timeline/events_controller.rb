@@ -103,7 +103,7 @@ module ResourceManagement
       def snap_down(date, granularity)
         case granularity
         when Granularity::WEEK then date.beginning_of_week(start_of_week_day)
-        when Granularity::MONTH then date.beginning_of_month
+        when Granularity::MONTH then OpenProject::Internationalization::JalaliDate.all_month(date).first
         else date
         end
       end
@@ -111,7 +111,7 @@ module ResourceManagement
       def snap_up(date, granularity)
         case granularity
         when Granularity::WEEK then date.end_of_week(start_of_week_day)
-        when Granularity::MONTH then date.end_of_month
+        when Granularity::MONTH then OpenProject::Internationalization::JalaliDate.all_month(date).last
         else date
         end
       end

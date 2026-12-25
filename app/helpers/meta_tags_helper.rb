@@ -53,6 +53,7 @@ module MetaTagsHelper
           instanceLocale: Setting.default_language,
           firstWeekOfYear: locale_first_week_of_year,
           firstDayOfWeek: locale_first_day_of_week,
+          calendar: (:jalali if OpenProject::Internationalization::JalaliDate.active?),
           environment: Rails.env,
           edition: OpenProject::Configuration.edition,
           "asset-host": OpenProject::Configuration.rails_asset_host.presence

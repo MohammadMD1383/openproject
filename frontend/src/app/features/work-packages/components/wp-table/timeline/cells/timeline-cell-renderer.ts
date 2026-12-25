@@ -52,6 +52,7 @@ import {
   timelineMarkerSelectionStartClass,
 } from '../wp-timeline';
 import { IOPFieldSchema } from 'core-app/features/hal/interfaces';
+import { formatInCalendar } from 'core-common/calendar/jalali';
 
 export interface CellDateMovement {
   // Target values to move work package to
@@ -550,7 +551,7 @@ export class TimelineCellRenderer {
   }
 
   protected formattedBaselineDate(date:Moment):string {
-    return date.isValid() ? date.format(this.timezoneService().getDateFormat()) : '';
+    return date.isValid() ? formatInCalendar(date, this.timezoneService().getDateFormat()) : '';
   }
 
   /**

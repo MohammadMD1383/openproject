@@ -55,13 +55,16 @@ module My
     end
 
     def date_range(from, to)
-      if from.year == to.year && from.month == to.month
-        [I18n.l(from, format: "%d."), I18n.l(to, format: "%d. %B %Y")].join(" - ")
-      elsif from.year == to.year
-        [I18n.l(from, format: "%d. %B"), I18n.l(to, format: "%d. %B %Y")].join(" - ")
-      else
-        [I18n.l(from, format: "%d. %B %Y"), I18n.l(to, format: "%d. %B %Y")].join(" - ")
-      end
+      start, finish = [from, to].map { |date| OpenProject::Internationalization::JalaliDate.localized(date) }
+      day = OpenProject::Internationalization::JalaliDate.active?(I18n.locale) ? "%-d" : "%d."
+
+      from_format =
+        if start.year != finish.year then "#{day} %B %Y"
+        elsif start.month != finish.month then "#{day} %B"
+        else day
+        end
+
+      [I18n.l(from, format: from_format), I18n.l(to, format: "#{day} %B %Y")].join(" - ")
     end
   end
 end

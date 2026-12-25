@@ -32,6 +32,8 @@ import type AnchoredPositionElement from '@openproject/primer-view-components/ap
 import { popoverMessage } from 'core-app/shared/components/anchored-popover/popover-message';
 import { placePopover } from 'core-app/shared/components/anchored-popover/popover-placement';
 import type { CaretPlacement } from 'core-app/shared/components/anchored-popover/caret-placement';
+import { formatInCalendar, isJalaliCalendar } from 'core-common/calendar/jalali';
+import moment from 'moment';
 
 export const chartFont:ChartOptions['font'] = {
   family:
@@ -163,13 +165,19 @@ function renderTooltipItem(color:string, label:string, formattedValue:string, da
     </li>`;
 }
 
+function formatMonth(timestamp:number):string {
+  return isJalaliCalendar()
+    ? formatInCalendar(moment(timestamp), 'D MMMM YYYY')
+    : new Date(timestamp).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+}
+
 export function createBarTooltipRenderer(host:HTMLElement, formatCurrency:FormatCurrency) {
   const tooltip = new ChartTooltip(host);
   const renderer = (context:TooltipContext<'bar'>) => {
     const items = context.tooltip.dataPoints.map((dp, i) => {
       const timestamp = dp.parsed.x;
       const dateStr = timestamp != null
-        ? new Date(timestamp).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
+        ? formatMonth(timestamp)
         : undefined;
       const color = context.tooltip.labelColors[i]?.backgroundColor as string;
       return renderTooltipItem(color, dp.dataset.label ?? '', formatCurrency(dp.parsed.y ?? 0), dateStr);

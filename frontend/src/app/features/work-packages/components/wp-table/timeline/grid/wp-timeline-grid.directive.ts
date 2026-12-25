@@ -26,7 +26,7 @@
 //++
 
 import { AfterViewInit, Component, DestroyRef, ElementRef, inject } from '@angular/core';
-import moment, { Moment } from 'moment';
+import { Moment } from 'moment';
 import { TimelineZoomLevel } from 'core-app/features/hal/resources/query-resource';
 import { WorkPackageTimelineTableController } from '../container/wp-timeline-container.directive';
 import {
@@ -41,6 +41,7 @@ import { WeekdayService } from 'core-app/core/days/weekday.service';
 import { WorkPackageTable } from 'core-app/features/work-packages/components/wp-fast-table/wp-fast-table';
 import { TableUiWork } from 'core-app/features/work-packages/components/wp-fast-table/table-ui-work';
 import { onDestroySafely } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
+import { CalendarUnit } from 'core-common/calendar/jalali';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -180,7 +181,7 @@ export class WorkPackageTableTimelineGrid implements AfterViewInit {
   }
 
   renderTimeSlices(vp:TimelineViewParameters,
-    unit:moment.unitOfTime.DurationConstructor,
+    unit:CalendarUnit,
     startView:Moment,
     endView:Moment,
     cellCallback:(start:Moment, cell:HTMLElement) => void):void {

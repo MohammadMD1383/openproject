@@ -783,6 +783,10 @@ module Settings
       invitation_expiration_days: {
         default: 7
       },
+      jalali_calendar: {
+        description: "Show dates in the Jalali (Solar Hijri) calendar to users with Persian as their language",
+        default: true
+      },
       journal_aggregation_time_minutes: {
         default: 5,
         allowed: 0..120

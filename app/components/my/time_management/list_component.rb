@@ -78,7 +78,7 @@ module My
       end
 
       def month_days
-        date.all_month.map { |day| day.beginning_of_week(week_start_day) }.uniq
+        OpenProject::Internationalization::JalaliDate.all_month(date).map { |day| day.beginning_of_week(week_start_day) }.uniq
       end
 
       def week_start_day

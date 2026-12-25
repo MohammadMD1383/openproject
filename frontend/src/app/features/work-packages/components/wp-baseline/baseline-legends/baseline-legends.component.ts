@@ -43,6 +43,7 @@ import moment, { Moment } from 'moment-timezone';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import { filter } from 'rxjs/operators';
+import { formatInCalendar } from 'core-common/calendar/jalali';
 
 @Component({
   templateUrl: './baseline-legends.component.html',
@@ -221,7 +222,7 @@ export class OpBaselineLegendsComponent extends UntilDestroyedMixin implements O
   }
 
   private formatDate(date:Moment):string {
-    const formattedDate = date.format(this.timezoneService.getDateFormat());
+    const formattedDate = formatInCalendar(date, this.timezoneService.getDateFormat());
     const formattedTime = date.format(this.timezoneService.getTimeFormat());
     const offset = offsetToUtcString(date.format('Z'));
 

@@ -34,6 +34,7 @@ import { IDay } from 'core-app/core/state/days/day.model';
 import moment from 'moment-timezone';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { DayHeaderContentArg } from '@fullcalendar/core';
+import { formatInCalendar } from 'core-common/calendar/jalali';
 
 @Injectable()
 export class OpCalendarService extends UntilDestroyedMixin {
@@ -84,10 +85,10 @@ export class OpCalendarService extends UntilDestroyedMixin {
     const formatWithoutYear = this.stripYearFromDateFormat(configuredDateFormat);
     const utcDate = moment(event.date).utc();
 
-    return utcDate.format(`ddd ${formatWithoutYear}`);
+    return formatInCalendar(utcDate, `ddd ${formatWithoutYear}`);
   }
 
   stripYearFromDateFormat(format:string):string {
-    return format.replace(/(\/|-|,?\s?)Y{3,4}$/, '').replace(/^Y{4}-/, '');
+    return format.replace(/(\/|-|,?\s?)Y{3,4}$/, '').replace(/^Y{4}[-/]/, '');
   }
 }

@@ -84,18 +84,18 @@ module My
       end
 
       def previous_attrs
-        { href: path_for(date: date - step), aria: { label: I18n.t(:"label_previous_#{mode}") } }
+        { href: path_for(date: step(-1)), aria: { label: I18n.t(:"label_previous_#{mode}") } }
       end
 
       def next_attrs
-        { href: path_for(date: date + step), aria: { label: I18n.t(:"label_next_#{mode}") } }
+        { href: path_for(date: step(1)), aria: { label: I18n.t(:"label_next_#{mode}") } }
       end
 
-      def step
+      def step(direction)
         case mode
-        when :day then 1.day
-        when :month then 1.month
-        else 1.week
+        when :day then date + direction.days
+        when :month then OpenProject::Internationalization::JalaliDate.advance_months(date, direction)
+        else date + direction.weeks
         end
       end
 

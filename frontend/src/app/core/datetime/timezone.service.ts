@@ -30,6 +30,7 @@ import { ConfigurationService } from 'core-app/core/config/configuration.service
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import moment, { Moment, MomentInput } from 'moment-timezone';
 import { ChronicDurationOptions, outputChronicDuration } from '../../shared/helpers/chronic_duration';
+import { formatInCalendar, isJalaliCalendar, parseLeadingJalaliDate } from 'core-common/calendar/jalali';
 
 @Injectable({ providedIn: 'root' })
 export class TimezoneService {
@@ -76,7 +77,7 @@ export class TimezoneService {
 
   public formattedDate(date:string, format = this.getDateFormat()):string {
     const d = this.parseDate(date);
-    return d.format(format);
+    return formatInCalendar(d, format);
   }
 
   /**
@@ -119,7 +120,7 @@ export class TimezoneService {
   public formattedDatetimeComponents(datetimeString:string):string[] {
     const d = this.parseDatetime(datetimeString);
     return [
-      d.format(this.getDateFormat()),
+      formatInCalendar(d, this.getDateFormat()),
       d.format(this.getTimeFormat()),
     ];
   }
@@ -222,8 +223,24 @@ export class TimezoneService {
    * as moment tokens (see API::V3::Configuration::ConfigurationRepresenter#date_format).
    */
   public parseFormattedDatetime(text:string):string|null {
+    if (isJalaliCalendar()) return this.parseJalaliDatetime(text);
+
     const format = `${this.getDateFormat()} ${this.getTimeFormat()}`;
     const parsed = moment.tz(text, format, true, this.userTimezone());
+
+    return parsed.isValid() ? parsed.utc().format() : null;
+  }
+
+  private parseJalaliDatetime(text:string):string|null {
+    const parts = parseLeadingJalaliDate(text, this.getDateFormat());
+    if (!parts) return null;
+
+    const parsed = moment.tz(
+      `${parts.date} ${parts.rest}`,
+      `YYYY-MM-DD ${this.getTimeFormat()}`,
+      true,
+      this.userTimezone(),
+    );
 
     return parsed.isValid() ? parsed.utc().format() : null;
   }

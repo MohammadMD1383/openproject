@@ -81,7 +81,7 @@ module My
       when :day then date..date
       when :workweek then workweek
       when :week then date.all_week
-      when :month then date.all_month
+      when :month then OpenProject::Internationalization::JalaliDate.all_month(date)
       end
     end
 

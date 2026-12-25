@@ -29,6 +29,7 @@ import { DatePicker } from 'core-app/shared/components/datepicker/datepicker';
 import { DateOption } from 'flatpickr/dist/types/options';
 import { DayElement } from 'flatpickr/dist/types/instance';
 import moment from 'moment-timezone';
+import { calendarMonthOf } from 'core-common/calendar/jalali';
 
 /**
  * Map the date to the internal format,
@@ -101,8 +102,7 @@ export function setDates(dates:DateOption|DateOption[], datePicker:DatePicker, e
   datePicker.setDates(dates);
 
   if (enforceDate) {
-    const enforcedMonth = enforceDate.getMonth();
-    const enforcedYear = enforceDate.getFullYear();
+    const { year: enforcedYear, month: enforcedMonth } = calendarMonthOf(enforceDate);
     const monthDiff = enforcedMonth - currentMonth + 12 * (enforcedYear - currentYear);
 
     // Because of the two-month layout we only have to update the calendar

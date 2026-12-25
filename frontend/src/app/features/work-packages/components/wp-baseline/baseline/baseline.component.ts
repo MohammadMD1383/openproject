@@ -51,6 +51,7 @@ import {
 import moment from 'moment-timezone';
 import { BannersService } from 'core-app/core/enterprise/banners.service';
 import { DayElement } from 'flatpickr/dist/types/instance';
+import { formatInCalendar } from 'core-common/calendar/jalali';
 
 const DEFAULT_SELECTED_TIME = '08:00';
 
@@ -127,7 +128,7 @@ export class OpBaselineComponent extends UntilDestroyedMixin implements OnInit {
       const formatted = moment(`${date}T${time}${offset}`)
         .tz(this.userTimezone);
 
-      const formattedDate = formatted.format(this.timezoneService.getDateFormat());
+      const formattedDate = formatInCalendar(formatted, this.timezoneService.getDateFormat());
       const formattedTime = formatted.format(this.timezoneService.getTimeFormat());
       return this.I18n.t('js.baseline.time_description', {
         datetime: `${formattedDate} ${formattedTime}`,

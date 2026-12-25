@@ -44,7 +44,7 @@ module My
       def displayed_dates
         case mode.to_sym
         when :day then date..date
-        when :month then date.all_month
+        when :month then OpenProject::Internationalization::JalaliDate.all_month(date)
         else date.all_week(OpenProject::Internationalization::Date.beginning_of_week)
         end
       end

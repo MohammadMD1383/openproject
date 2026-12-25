@@ -30,7 +30,9 @@
 # load custom translation rules, as stored in config/locales/plurals.rb
 # to be aware of e.g. Japanese not having a plural from for nouns
 require "open_project/translations/pluralization_backend"
+require "open_project/translations/jalali_backend"
 I18n::Backend::Simple.include OpenProject::Translations::PluralizationBackend
+I18n::Backend::Simple.prepend OpenProject::Translations::JalaliBackend
 
 # Adds fallback to default locale for untranslated strings. Useful for instance
 # during development when adding new strings and using another locale than

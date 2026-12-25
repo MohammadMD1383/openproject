@@ -30,6 +30,7 @@ import { InputState, MultiInputState } from '@openproject/reactivestates';
 import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { TimelineZoomLevel } from 'core-app/features/hal/resources/query-resource';
+import { CalendarUnit, endOfCalendarUnit, nextCalendarUnit, startOfCalendarUnit } from 'core-common/calendar/jalali';
 
 export const timelineElementCssClass = 'timeline-element';
 export const timelineBackgroundElementClass = 'timeline-element--bg';
@@ -138,19 +139,19 @@ export function calculatePositionValueForDayCount(viewParams:TimelineViewParamet
 }
 
 export function getTimeSlicesForHeader(vp:TimelineViewParameters,
-  unit:moment.unitOfTime.DurationConstructor,
+  unit:CalendarUnit,
   startView:Moment,
   endView:Moment) {
   const inViewport:[Moment, Moment][] = [];
   const rest:[Moment, Moment][] = [];
 
-  const time = startView.clone().startOf(unit);
-  const end = endView.clone().endOf(unit);
+  let time = startOfCalendarUnit(startView, unit);
+  const end = endOfCalendarUnit(endView, unit);
 
   while (time.isBefore(end)) {
     const sliceStart = moment.max(time, startView).clone();
-    const sliceEnd = moment.min(time.clone().endOf(unit), endView).clone();
-    time.add(1, unit);
+    const sliceEnd = moment.min(endOfCalendarUnit(time, unit), endView).clone();
+    time = nextCalendarUnit(time, unit);
 
     const viewport = vp.visibleViewportAtCalculationTime;
     if ((sliceStart.isSameOrAfter(viewport[0]) && sliceStart.isSameOrBefore(viewport[1]))

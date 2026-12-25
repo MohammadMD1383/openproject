@@ -149,7 +149,9 @@ export class OpNonWorkingDaysListComponent implements OnInit {
     successCallback:(events:EventInput[]) => void,
     failureCallback:(error:Error) => void,
   ):void|PromiseLike<EventInput[]> {
-    this.dayService.requireNonWorkingYear$(fetchInfo.start)
+    const lastDay = new Date(fetchInfo.end.getTime() - 1);
+
+    this.dayService.requireNonWorkingYears$(fetchInfo.start, lastDay)
       .subscribe({
         next: (days:IDay[]) => {
           this.nonWorkingDays = uniqBy([...this.nonWorkingDays, ...days], (el) => el.date)

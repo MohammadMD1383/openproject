@@ -51,6 +51,7 @@ import {
 import type { AccessibleProjectTimelineItem, ProjectPhaseData, ProjectMilestoneData, ProjectSprintData, ProjectTimelineItem } from './project-timeline-item.builder';
 import { ProjectTimelineTooltipBuilder } from './project-timeline-tooltip.builder';
 import { ProjectTimelineTooltipPopover } from './project-timeline-tooltip.popover';
+import { jalaliAxisLabels } from './jalali-axis-labels';
 
 export type { ProjectTimelineItem } from './project-timeline-item.builder';
 
@@ -130,6 +131,7 @@ export class ProjectTimelineGraphComponent {
         groupHeightMode: 'fixed',
         showMajorLabels: true,
         showMinorLabels: true,
+        ...jalaliAxisLabels(),
         margin: { item: { horizontal: 0, vertical: 16 } },
         showCurrentTime: false, // enabled after the initial draw to avoid unnecessary redraws while loading
         zoomMin: 7 * 24 * 60 * 60 * 1000, // 7 days minimum zoom

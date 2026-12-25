@@ -261,7 +261,11 @@ module Redmine
     end
 
     def date_time_format_example(format)
-      DATE_TIME_FORMAT_EXAMPLE_TIMESTAMP.strftime(format)
+      if OpenProject::Internationalization::JalaliDate.active?
+        ::I18n.l(DATE_TIME_FORMAT_EXAMPLE_TIMESTAMP, format:)
+      else
+        DATE_TIME_FORMAT_EXAMPLE_TIMESTAMP.strftime(format)
+      end
     end
 
     def day_name(day)

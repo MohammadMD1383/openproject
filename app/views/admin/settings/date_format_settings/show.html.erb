@@ -53,6 +53,9 @@ See COPYRIGHT and LICENSE files for more details.
                     input_width: :medium,
                     include_blank: t(:label_locale_based)
 
+      f.check_box name: :jalali_calendar,
+                  caption: t(:setting_jalali_calendar_caption)
+
       f.select_list name: :time_format,
                     values: Settings::Definition[:time_format].allowed.collect { |f| [date_time_format_example(f), f] },
                     input_width: :medium,
