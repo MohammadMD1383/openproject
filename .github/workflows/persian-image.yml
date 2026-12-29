@@ -60,6 +60,10 @@ jobs:
           docker run -d --name web --network test -p 8080:8080 --env-file /tmp/env "$IMAGE:$GITHUB_SHA" ./docker/prod/web
           for _ in $(seq 60); do curl -fs http://localhost:8080/health_checks/default && break; sleep 3; done
           curl -fs http://localhost:8080/health_checks/default
+          docker exec web bundle exec rails runner \
+            'Setting.available_languages |= ["fa"]; Setting.default_language = "fa"'
+          docker restart web
+          for _ in $(seq 60); do curl -fs http://localhost:8080/health_checks/default && break; sleep 3; done
           curl -fsL -H 'Accept-Language: fa' http://localhost:8080/login > /tmp/login.html
           grep -q 'dir="rtl"' /tmp/login.html
           grep -q 'lang="fa"' /tmp/login.html
