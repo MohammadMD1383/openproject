@@ -1,0 +1,78 @@
+name: Persian / Docker image
+
+# Builds the image that the on-premises server runs, after checking that a database of the
+# official release upgrades to it. The server pulls it from ghcr.io.
+
+on:
+  push:
+    branches:
+      - persian
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: persian-image
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/openproject-persian
+  # The version the server is upgraded from
+  UPGRADE_FROM: openproject/openproject:18.0.3-slim
+
+jobs:
+  build:
+    if: github.repository != 'opf/openproject'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          docker build --target slim --build-arg BIM_SUPPORT=false \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -f docker/prod/Dockerfile -t "$IMAGE:$GITHUB_SHA" .
+
+      - name: Upgrade a database of the official release
+        run: |
+          docker network create test
+          docker run -d --name db --network test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=openproject openproject/postgres:18
+          cat > /tmp/env <<'ENV'
+          DATABASE_URL=postgres://postgres:test@db/openproject?pool=20&encoding=unicode&reconnect=true
+          SECRET_KEY_BASE=only-for-this-test
+          OPENPROJECT_HTTPS=false
+          OPENPROJECT_HOST__NAME=localhost:8080
+          OPENPROJECT_RAILS__CACHE__STORE=file_store
+          ENV
+          for _ in $(seq 60); do docker exec db pg_isready -h 127.0.0.1 -U postgres && break; sleep 2; done
+          docker run --rm --network test --env-file /tmp/env "$UPGRADE_FROM" ./docker/prod/seeder
+          docker run --rm --network test --env-file /tmp/env "$IMAGE:$GITHUB_SHA" ./docker/prod/seeder
+          docker run -d --name web --network test -p 8080:8080 --env-file /tmp/env "$IMAGE:$GITHUB_SHA" ./docker/prod/web
+          for _ in $(seq 60); do curl -fs http://localhost:8080/health_checks/default && break; sleep 3; done
+          curl -fs http://localhost:8080/health_checks/default
+          curl -fsL -H 'Accept-Language: fa' http://localhost:8080/login > /tmp/login.html
+          grep -q 'dir="rtl"' /tmp/login.html
+          grep -q 'lang="fa"' /tmp/login.html
+
+      - name: Logs
+        if: failure()
+        run: docker logs --tail 200 web || true
+
+      - name: Push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:latest"
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
